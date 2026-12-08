@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeremie E. Harter — Creative Media Producer</title>
+  <meta name="description" content="Creative Media Producer & Editor with 15+ years in video production, post-production, and digital storytelling. Based in Paris/Florence.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+<!-- Wide screens: compact bar shown once the banner has scrolled away.
+     Its links are copied from #main-menu by the script below. -->
+<div class="topbar" id="topbar">
+  <a href="#" class="topbar__name">Jeremie E. Harter</a>
+  <nav class="topbar__nav" aria-label="Quick navigation"></nav>
+</div>
+
+<div class="container">
+
+  <!-- Small screens: text name + burger menu.
+       Wide screens (> 900px): the banner image (CSS background) replaces the text,
+       and the menu floats over the top of the banner. -->
+  <header class="masthead">
+    <div class="identity">
+      <h1 class="identity__name">Jeremie E. Harter</h1>
+      <p class="identity__tagline">Creative Media Producer &amp; Editor</p>
+    </div>
+
+    <button type="button" class="burger" id="menu-toggle"
+            aria-label="Toggle navigation menu" aria-controls="main-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="main-menu" aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#profile">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#biography">Biography</a>
+      <a href="#overview" class="main-nav__cta" data-email>Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="overview" class="section">
+      <h2 class="section-title">Overview</h2>
+
+      <div class="factsheet">
+        <div class="fact">
+          <span class="fact__label">Location</span>
+          France: Paris, Metz<br>
+          Italy: Florence
+        </div>
+        <div class="fact">
+          <span class="fact__label">Title</span>
+          Creative Media Producer
+        </div>
+        <div class="fact">
+          <span class="fact__label">Availability</span>
+          Contract, full &amp; part‑time
+        </div>
+        <div class="fact">
+          <span class="fact__label">Email</span>
+          <a href="#overview" class="link-accent" data-email data-email-show>jeremie.harter [at] gmail [dot] com</a>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>I'm a story-focused Producer &amp; Editor with over fifteen years' experience in creating content for advertising, social media and internal corporate communications. I also produced video content for large-scale live events, conferences, and auditorium screenings.</p>
+        <p>My previous career in web development and digital agency management gives me a strong technical and business background that I bring to video production. I spent 6 years as a web developer before running a web agency for 11 years, managing a team, budgets, clients, projects, and technical operations. This experience allows me to bridge creative, technical, and production requirements — working comfortably with both clients and technical teams.</p>
+      </div>
+
+      <a href="doc/Resume_Jeremie_E_HARTER.PDF" class="btn" target="_blank" rel="noopener noreferrer">
+        📄 Download Resume (PDF)
+      </a>
+    </section>
+
+    <section id="profile" class="section">
+      <h2 class="section-title">Profile</h2>
+
+      <div class="prose">
+        <p>I'm a story-focused Producer &amp; Editor with over fifteen years' experience crafting content for advertising, social media and corporate communications — plus large-scale live events, conferences, and festival screenings.</p>
+        <p>My background in web development (6 years) and digital agency management (11 years as team lead + operations) gives me a rare blend of creative + technical fluency. I speak both "client" and "engineer," making me an effective bridge between studio and screen.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2 class="section-title">Skills &amp; Expertise</h2>
+
+      <div class="skill-grid">
+        <div class="card">
+          <h3 class="card__title">Studio &amp; Location Production</h3>
+          <ul class="bullet-list">
+            <li>Cameras: Blackmagic, Sony Cinema Line.</li>
+            <li>Run live multicam capture of auditorium conferences from a central control desk with remote PTZ cameras: recording both the stage and the projected content, and streaming live to broadcasters or via Teams/Zoom when needed.</li>
+            <li>Direct live multicam productions in real time: cutting between angles, following the action and framing each speaker as they take the floor.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card__title">Post-Production Editing &amp; Finishing</h3>
+          <ul class="bullet-list">
+            <li>Audio post-production: dialogue editing, noise reduction, cleanup and mixing for video.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card__title">Content Strategy &amp; Development</h3>
+          <ul class="bullet-list">
+            <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</li>
+          </ul>
+
+          <h3 class="card__title">Social Media Management</h3>
+          <ul class="bullet-list">
+            <li>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</li>
+          </ul>
+
+          <h3 class="card__title">Community Engagement</h3>
+          <ul class="bullet-list">
+            <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card__title">Graphic &amp; Video Production</h3>
+          <ul class="bullet-list">
+            <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</li>
+          </ul>
+
+          <h3 class="card__title">Collaboration &amp; Leadership</h3>
+          <ul class="bullet-list">
+            <li>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2 class="section-title">Selected Projects</h2>
+
+      <article class="card card--interactive">
+        <h3 class="badge">Role</h3>
+        <ul class="inline-list">
+          <li><a href="#">Project</a></li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="education" class="section">
+      <h2 class="section-title">Education &amp; Training</h2>
+
+      <ul class="edu-list">
+        <li class="edu-item">
+          <span class="edu-item__year">2025</span> — LES GOBELINS, Campus Paris Saint-Marcel<br>
+          <em>After Effects: VFX &amp; 2D Compositing</em>
+        </li>
+
+        <li class="edu-item">
+          <span class="edu-item__year">2021</span> — LES GOBELINS, Campus Paris Saint-Marcel<br>
+          <em>Professional Studio Photography &amp; Lighting · Camera Operation · Audiovisual Journalism &amp; Reporting</em>
+        </li>
+
+        <li class="edu-item">
+          <span class="edu-item__year">2018–2020</span> — University of Lorraine<br>
+          <em>Development Training (Digital Media)</em>
+        </li>
+
+        <li class="edu-item">
+          <span class="edu-item__year">2000–2001</span> — IUT de Metz (Institute of Technology)<br>
+          <em>Licence (Bachelor's degree) in E-Commerce</em>
+        </li>
+
+        <li class="edu-item">
+          <span class="edu-item__year">1999–2001</span> — University of Metz, Faculty of Mathematics, Computer Science &amp; Mechanics<br>
+          <em>DEUST T.I.C. — two-year university diploma in Information &amp; Communication Technologies</em>
+        </li>
+
+      </ul>
+    </section>
+
+    <section id="experience" class="section">
+      <h2 class="section-title">Experience</h2>
+
+      <article class="card experience">
+        <header class="experience__head">
+          <h3 class="experience__role">Head of Audiovisual Production — Banque Populaire Alsace Lorraine Champagne</h3>
+          <span class="experience__meta">Metz | 2018–2026</span>
+        </header>
+        <ul class="bullet-list bullet-list--muted">
+          <li>Ran the bank's entire video production: corporate films, tutorials, advertising spots and social media reels.</li>
+          <li>Wrote scripts in collaboration with internal clients.</li>
+          <li>Shot on site in the bank's offices, at client premises, on location and on the road, as well as in the studio.</li>
+          <li>Ran live multicam capture and directing of auditorium conferences from the control room, recording the stage and projected content, and streaming live to broadcasters or via Teams/Zoom.</li>
+          <li>Handled post-production from edit to delivery.</li>
+          <li>Set up and maintained a recording studio (hardware and software).</li>
+          <li>Managed external contractors on large-scale events.</li>
+          <li>Managed media archiving and backup, and the internal Microsoft Stream video portal.</li>
+        </ul>
+      </article>
+
+      <article class="card experience">
+        <header class="experience__head">
+          <h3 class="experience__role">Director — Pluzix (web agency)</h3>
+          <span class="experience__meta">Metz | 2007–2018</span>
+        </header>
+        <ul class="bullet-list bullet-list--muted">
+          <li>Strategic and administrative management of the agency.</li>
+          <li>Business development: writing specifications, commercial proposals and quotes.</li>
+          <li>Managed website and mobile app development projects and a team of 4.</li>
+          <li>Videographer: produced corporate videos for banking institutions.</li>
+        </ul>
+      </article>
+
+      <article class="card experience">
+        <header class="experience__head">
+          <h3 class="experience__role">Web Developer — Pluzix</h3>
+          <span class="experience__meta">Metz | 2001–2007</span>
+        </header>
+        <ul class="bullet-list bullet-list--muted">
+          <li>Developed websites and intranets in ASP, PHP and SQL.</li>
+          <li>System administration on Windows and Linux.</li>
+          <li>Managed IT equipment and network.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="biography" class="section">
+      <h2 class="section-title">Biography</h2>
+
+      <div class="prose">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<footer class="site-footer">
+  <nav aria-label="Social">
+    <ul class="inline-list inline-list--center">
+      <li><a href="#" target="_blank" rel="noopener noreferrer">Vimeo</a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+  </nav>
+
+  <p class="site-footer__copy">
+    © <span id="year">2026</span> Jeremie E. Harter — Creative Media Producer<br>
+    Paris • Florence
+  </p>
+</footer>
+
+<script>
+  /* Anti-spam: the address is not in the page source. It is stored reversed
+     and in pieces, and rebuilt here; most harvesting bots don't run JavaScript.
+     Without JS the visible text falls back to "name [at] gmail [dot] com". */
+  (function () {
+    const rev = (s) => s.split('').reverse().join('');
+    const address = rev('retrah.eimerej') + '@' + rev('moc.liamg');
+    document.querySelectorAll('a[data-email]').forEach((a) => {
+      a.href = 'mailto:' + address;
+      if (a.hasAttribute('data-email-show')) a.textContent = address;
+    });
+  })();
+
+  /* Mobile menu: toggle, close on link click or Escape */
+  (function () {
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('main-menu');
+    if (!toggle || !menu) return;
+
+    const setOpen = (open) => {
+      menu.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  })();
+
+  /* Sticky navigation: fill the compact bar, show it once the banner is gone,
+     and highlight the link of the section currently on screen. */
+  (function () {
+    const menu = document.getElementById('main-menu');
+    const topbar = document.getElementById('topbar');
+    const topbarNav = topbar && topbar.querySelector('.topbar__nav');
+    const masthead = document.querySelector('.masthead');
+    if (!menu || !topbarNav || !masthead || !('IntersectionObserver' in window)) return;
+
+    menu.querySelectorAll('a').forEach((a) => topbarNav.append(a.cloneNode(true)));
+
+    new IntersectionObserver(([entry]) => {
+      topbar.classList.toggle('is-visible', !entry.isIntersecting);
+    }).observe(masthead);
+
+    const links = document.querySelectorAll('.main-nav a[href^="#"], .topbar__nav a[href^="#"]');
+    const setActive = (id) => links.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+
+    const sections = document.querySelectorAll('main section[id]');
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' }); // a band around the middle of the screen
+    sections.forEach((s) => spy.observe(s));
+
+    // The last section is short and may never reach the middle: activate it at the bottom
+    window.addEventListener('scroll', () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        setActive(sections[sections.length - 1].id);
+      }
+    }, { passive: true });
+  })();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

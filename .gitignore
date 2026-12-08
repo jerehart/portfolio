@@ -1,0 +1,8 @@
+# Working files: GIMP sources, unused images, fonts (not published)
+sources/
+
+# Editor / OS junk
+*.swp
+*.bak
+*~
+.DS_Store
