@@ -30,6 +30,7 @@
   --shadow-strong: rgba(0, 0, 0, .4);
   --raised: none;              /* extra relief on cards (light theme) */
   --banner-glow: rgba(199, 109, 242, .45);
+  --spotlight: rgba(199, 109, 242, .12);
   --page-glow:
     radial-gradient(circle at 20% -20%, rgba(232, 83, 78, .06), transparent 40%),
     radial-gradient(circle at 90% 10%, rgba(123, 203, 254, .05), transparent 40%),
@@ -77,6 +78,19 @@ body {
   background-image: var(--page-glow);
   background-attachment: fixed;
 }
+
+/* Mouse-following halo, same tones as the glow behind the banner
+   (--spotlight is set per theme). Sits over the page, ignores clicks. */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 80%);
+  transition: opacity .4s var(--easing);
+}
+.spotlight.is-on { opacity: 1; }
 
 h1, h2, h3 { margin-top: 0; line-height: 1.25; letter-spacing: -.01em; }
 
@@ -496,6 +510,24 @@ a { color: inherit; }
   border-top: 1px solid var(--border-subtle);
 }
 
+/* Social icons: monochrome brand marks (Simple Icons, CC0) */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: .5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.social-icons a {
+  display: block;
+  color: var(--text-muted);
+  transition: color var(--duration) var(--easing), transform var(--duration) var(--easing);
+}
+.social-icons a:hover,
+.social-icons a:focus-visible { color: var(--accent-orange); transform: translateY(-2px); }
+.social-icons svg { display: block; width: 1.5rem; height: 1.5rem; }
+
 .site-footer__copy {
   margin-top: 1rem;
   text-align: center;
@@ -816,6 +848,7 @@ a { color: inherit; }
   --shadow-strong: rgba(66, 48, 20, .28);
   --raised: inset 0 1px 0 rgba(255, 251, 234, .6), 0 2px 4px rgba(66, 48, 20, .24);
   --banner-glow: rgba(122, 84, 40, .45);
+  --spotlight: rgba(140, 80, 20, .20);
   --page-glow:
     radial-gradient(circle at 15% 0, rgba(90, 55, 20, .07), transparent 40%),
     radial-gradient(circle at 85% 20%, rgba(120, 70, 25, .06), transparent 45%);
