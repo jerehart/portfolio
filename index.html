@@ -4,13 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jeremie E. Harter — Creative Media Producer</title>
-  <meta name="description" content="Creative Media Producer & Editor with 15+ years in video production, post-production, and digital storytelling. Based in Paris/Florence.">
+  <meta name="description" content="Creative Media Producer & Editor with 15+ years in video production, post-production, and digital storytelling. Based in Metz, Paris, Florence and Rome.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono&family=Noto+Sans:wght@700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="portfolio.css">
+
+  <!-- Apply the saved theme and language before the page paints (no flash) -->
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+      if (localStorage.getItem('lang') === 'fr') { document.documentElement.setAttribute('data-lang', 'fr'); document.documentElement.lang = 'fr'; }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -18,7 +26,16 @@
      Its links are copied from #main-menu by the script below. -->
 <div class="topbar" id="topbar">
   <a href="#" class="topbar__name">Jeremie E. Harter</a>
-  <nav class="topbar__nav" aria-label="Quick navigation"></nav>
+  <div class="topbar__end">
+    <nav class="topbar__nav" aria-label="Quick navigation"></nav>
+    <button type="button" class="theme-toggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 14.9A8.6 8.6 0 0 1 9.1 3.7a8.6 8.6 0 1 0 11.2 11.2z"/></svg>
+    </button>
+    <button type="button" class="lang-toggle" aria-label="Lire en français" title="Français / English">
+      <span class="lang-toggle__to-fr">FR</span><span class="lang-toggle__to-en">EN</span>
+    </button>
+  </div>
 </div>
 
 <div class="container">
@@ -29,22 +46,38 @@
   <header class="masthead">
     <div class="identity">
       <h1 class="identity__name">Jeremie E. Harter</h1>
-      <p class="identity__tagline">Creative Media Producer &amp; Editor</p>
+      <p class="identity__tagline"><span lang="en">Creative Media Producer &amp; Editor</span><span lang="fr">Producteur audiovisuel &amp; monteur</span></p>
     </div>
 
-    <button type="button" class="burger" id="menu-toggle"
-            aria-label="Toggle navigation menu" aria-controls="main-menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <!-- Wide screens: title and name drawn over the banner image (the .identity above
+         stays for search engines and screen readers). Edit the words here. -->
+    <div class="banner-text" aria-hidden="true">
+      <p class="banner-text__title">Creative&nbsp;<br>Media&nbsp;<br>Producer</p>
+      <p class="banner-text__name"><span>Jeremie E. Harter</span></p>
+    </div>
+
+    <div class="masthead__actions">
+      <button type="button" class="theme-toggle" aria-label="Switch to light theme" title="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 14.9A8.6 8.6 0 0 1 9.1 3.7a8.6 8.6 0 1 0 11.2 11.2z"/></svg>
+      </button>
+      <button type="button" class="lang-toggle" aria-label="Lire en français" title="Français / English">
+        <span class="lang-toggle__to-fr">FR</span><span class="lang-toggle__to-en">EN</span>
+      </button>
+      <button type="button" class="burger" id="menu-toggle"
+              aria-label="Toggle navigation menu" aria-controls="main-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
 
     <nav class="main-nav" id="main-menu" aria-label="Main">
-      <a href="#overview">Overview</a>
-      <a href="#profile">About Me</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Experience</a>
-      <a href="#biography">Biography</a>
+      <a href="#overview"><span lang="en">Overview</span><span lang="fr">En bref</span></a>
+      <a href="#profile"><span lang="en">Profile</span><span lang="fr">Profil</span></a>
+      <a href="#biography"><span lang="en">Biography</span><span lang="fr">Biographie</span></a>
+      <a href="#skills"><span lang="en">Skills &amp; Expertise</span><span lang="fr">Compétences</span></a>
+      <a href="#experience"><span lang="en">Experience</span><span lang="fr">Expérience</span></a>
+      <a href="#education"><span lang="en">Education &amp; Training</span><span lang="fr">Formation</span></a>
+      <a href="#projects"><span lang="en">Selected Projects</span><span lang="fr">Projets</span></a>
       <a href="#overview" class="main-nav__cta" data-email>Contact</a>
     </nav>
   </header>
@@ -52,193 +85,237 @@
   <main>
 
     <section id="overview" class="section">
-      <h2 class="section-title">Overview</h2>
+      <h2 class="section-title"><span lang="en">Overview</span><span lang="fr">En bref</span></h2>
 
       <div class="factsheet">
         <div class="fact">
-          <span class="fact__label">Location</span>
-          France: Paris, Metz<br>
-          Italy: Florence
+          <span class="fact__label"><span lang="en">Location</span><span lang="fr">Localisation</span></span>
+          <span lang="en">France: Paris, Metz<br>Italy: Florence, Rome</span><span lang="fr">France : Paris, Metz<br>Italie : Florence, Rome</span>
         </div>
         <div class="fact">
-          <span class="fact__label">Title</span>
-          Creative Media Producer
+          <span class="fact__label"><span lang="en">Title</span><span lang="fr">Poste</span></span>
+          <span lang="en">Creative Media Producer</span><span lang="fr">Producteur audiovisuel</span>
         </div>
         <div class="fact">
-          <span class="fact__label">Availability</span>
-          Contract, full &amp; part‑time
+          <span class="fact__label"><span lang="en">Availability</span><span lang="fr">Disponibilité</span></span>
+          <span lang="en">Contract, full &amp; part‑time</span><span lang="fr">Mission, temps plein ou partiel</span>
         </div>
         <div class="fact">
           <span class="fact__label">Email</span>
           <a href="#overview" class="link-accent" data-email data-email-show>jeremie.harter [at] gmail [dot] com</a>
         </div>
       </div>
-
-      <div class="prose">
-        <p>I'm a story-focused Producer &amp; Editor with over fifteen years' experience in creating content for advertising, social media and internal corporate communications. I also produced video content for large-scale live events, conferences, and auditorium screenings.</p>
-        <p>My previous career in web development and digital agency management gives me a strong technical and business background that I bring to video production. I spent 6 years as a web developer before running a web agency for 11 years, managing a team, budgets, clients, projects, and technical operations. This experience allows me to bridge creative, technical, and production requirements — working comfortably with both clients and technical teams.</p>
-      </div>
-
-      <a href="doc/Resume_Jeremie_E_HARTER.PDF" class="btn" target="_blank" rel="noopener noreferrer">
-        📄 Download Resume (PDF)
-      </a>
     </section>
 
     <section id="profile" class="section">
-      <h2 class="section-title">Profile</h2>
+      <h2 class="section-title"><span lang="en">Profile</span><span lang="fr">Profil</span></h2>
 
       <div class="prose">
-        <p>I'm a story-focused Producer &amp; Editor with over fifteen years' experience crafting content for advertising, social media and corporate communications — plus large-scale live events, conferences, and festival screenings.</p>
-        <p>My background in web development (6 years) and digital agency management (11 years as team lead + operations) gives me a rare blend of creative + technical fluency. I speak both "client" and "engineer," making me an effective bridge between studio and screen.</p>
+        <p lang="en">I'm a story-focused Producer &amp; Editor with over fifteen years' experience creating content for advertising, social media and internal corporate communications — plus video for conferences and large-scale events.</p>
+        <p lang="fr">Producteur et monteur attaché avant tout au récit, je crée depuis plus de quinze ans des contenus pour la publicité, les réseaux sociaux et la communication interne des entreprises — ainsi que des vidéos pour des conférences et des grands événements.</p>
+        <p lang="en">My background in software development and digital agency management gives me strong technical and business expertise that I bring to video production. I spent 6 years as a developer before running a digital agency for 11 years, managing a team, budgets, clients, projects and technical operations. I speak both "client" and "engineer": this lets me bridge creative, technical and production requirements, working comfortably with both clients and technical teams.</p>
+        <p lang="fr">Mon parcours dans le développement logiciel et la direction d'une agence digitale m'apporte une solide expertise technique et commerciale, que je mets au service de la production vidéo. J'ai été développeur pendant 6 ans avant de diriger une agence digitale pendant 11 ans : équipe, budgets, clients, projets et exploitation technique. Je parle aussi bien le langage du client que celui de l'ingénieur : je fais le lien entre les exigences créatives, techniques et de production, et je travaille à l'aise avec les clients comme avec les équipes techniques.</p>
+      </div>
+
+      <a href="doc/Resume_Jeremie_E_HARTER.PDF" class="btn" id="cv-link" target="_blank" rel="noopener noreferrer">
+        📄 <span lang="en">Download Resume (PDF)</span><span lang="fr">Télécharger le CV (PDF)</span>
+      </a>
+    </section>
+
+    <section id="biography" class="section">
+      <h2 class="section-title"><span lang="en">Biography</span><span lang="fr">Biographie</span></h2>
+
+      <div class="prose">
+        <p lang="en">I grew up between two cultures, French and Italian. Moving from one to the other, and between two ways of seeing the world, taught me early on to stay curious and open-minded — a sensibility I now bring to every piece of media I create.</p>
+        <p lang="fr">J'ai grandi entre deux cultures, française et italienne. Passer de l'une à l'autre, et d'une manière de voir le monde à une autre, m'a appris très tôt à rester curieux et ouvert — une sensibilité que je mets aujourd'hui dans chacun des contenus que je crée.</p>
+        <p lang="en">I started my career at the very beginning of the internet boom, when the web was still being invented, and came through the bubble, its bursting and everything that followed. Those years in tech taught me rigour, problem-solving and how to deliver for demanding clients. But over time I found myself drawn to something more artistic: telling stories with images and sound.</p>
+        <p lang="fr">J'ai commencé ma carrière aux tout débuts de l'explosion d'Internet, quand le web était encore à inventer, et j'ai traversé la bulle, son explosion et tout ce qui a suivi. Ces années dans la tech m'ont appris la rigueur, la résolution de problèmes et l'art de livrer pour des clients exigeants. Mais avec le temps, je me suis tourné vers quelque chose de plus artistique : raconter des histoires avec des images et du son.</p>
+        <p lang="en">Music certainly played a big part in that shift. I started playing very young — piano and organ — and for me editing is very much a question of rhythm, timing and phrasing. Add the art I've been lucky to live alongside, from Florence to Paris, and you get the eye and the sensibility I bring to my work today.</p>
+        <p lang="fr">La musique a certainement beaucoup compté dans ce virage. J'ai commencé très jeune — piano et orgue — et pour moi, le montage est avant tout une affaire de rythme, de tempo et de phrasé. Ajoutez à cela l'art que j'ai eu la chance de côtoyer, de Florence à Paris, et vous obtenez le regard et la sensibilité que j'apporte aujourd'hui à mon travail.</p>
       </div>
     </section>
 
     <section id="skills" class="section">
-      <h2 class="section-title">Skills &amp; Expertise</h2>
+      <h2 class="section-title"><span lang="en">Skills &amp; Expertise</span><span lang="fr">Compétences &amp; expertise</span></h2>
 
       <div class="skill-grid">
         <div class="card">
-          <h3 class="card__title">Studio &amp; Location Production</h3>
+          <h3 class="card__title"><span lang="en">Studio &amp; Location Production</span><span lang="fr">Production en studio et en extérieur</span></h3>
           <ul class="bullet-list">
-            <li>Cameras: Blackmagic, Sony Cinema Line.</li>
-            <li>Run live multicam capture of auditorium conferences from a central control desk with remote PTZ cameras: recording both the stage and the projected content, and streaming live to broadcasters or via Teams/Zoom when needed.</li>
-            <li>Direct live multicam productions in real time: cutting between angles, following the action and framing each speaker as they take the floor.</li>
+            <li lang="en">Cameras: Blackmagic, Sony Cinema Line.</li>
+            <li lang="fr">Caméras : Blackmagic, Sony Cinema Line.</li>
+            <li lang="en">Live multicam capture of interviews and auditorium conferences from a fixed or mobile control room: recording the stage and projected content, and streaming live to broadcasters or via Teams/Zoom.</li>
+            <li lang="fr">Captation multicaméra en direct d'interviews, de conférences en auditorium, depuis une régie fixe ou mobile : enregistrement de la scène et des contenus projetés, et diffusion en direct vers des diffuseurs ou via Teams/Zoom.</li>
+            <li lang="en">Direct live multicam productions in real time: cutting between angles, following the action and framing each speaker as they take the floor.</li>
+            <li lang="fr">Réalisation multicaméra en direct : choix des angles en temps réel, suivi de l'action et cadrage de chaque intervenant dès qu'il prend la parole.</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3 class="card__title">Post-Production Editing &amp; Finishing</h3>
+          <h3 class="card__title"><span lang="en">Post-Production &amp; Graphics</span><span lang="fr">Postproduction &amp; graphisme</span></h3>
           <ul class="bullet-list">
-            <li>Audio post-production: dialogue editing, noise reduction, cleanup and mixing for video.</li>
+            <li lang="en">Editing in Adobe Premiere Pro, DaVinci Resolve and Kdenlive.</li>
+            <li lang="fr">Montage sur Adobe Premiere Pro, DaVinci Resolve et Kdenlive.</li>
+            <li lang="en">Shaping the story in the edit: structure, pacing and rhythm, from raw footage to final cut.</li>
+            <li lang="fr">Construire l'histoire au montage : structure, rythme et tempo, des rushes jusqu'au montage final.</li>
+            <li lang="en">Titles, VFX and 2D compositing in After Effects; graphics and stills in Photoshop or Lightroom; colour grading.</li>
+            <li lang="fr">Titrages, VFX et compositing 2D sur After Effects ; graphisme et photos sur Photoshop ou Lightroom ; étalonnage.</li>
+            <li lang="en">Audio post-production: dialogue editing, noise reduction, cleanup and mixing for video.</li>
+            <li lang="fr">Postproduction audio : montage des dialogues, réduction de bruit, nettoyage et mixage pour la vidéo.</li>
+            <li lang="en">Delivery tailored to every screen: vertical and square formats for social media, web, and large-screen auditorium projection.</li>
+            <li lang="fr">Livrables adaptés à chaque écran : formats verticaux et carrés pour les réseaux sociaux, web et projection grand écran en auditorium.</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3 class="card__title">Content Strategy &amp; Development</h3>
+          <h3 class="card__title"><span lang="en">Project Management &amp; Leadership</span><span lang="fr">Gestion de projet &amp; leadership</span></h3>
           <ul class="bullet-list">
-            <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</li>
-          </ul>
-
-          <h3 class="card__title">Social Media Management</h3>
-          <ul class="bullet-list">
-            <li>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</li>
-          </ul>
-
-          <h3 class="card__title">Community Engagement</h3>
-          <ul class="bullet-list">
-            <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</li>
+            <li lang="en">Eleven years leading a team of four at the head of a digital agency.</li>
+            <li lang="fr">Onze ans à la tête d'une agence digitale et d'une équipe de quatre personnes.</li>
+            <li lang="en">Steered dozens of web and software projects from first brief to launch: scoping, planning, budgeting and follow-up.</li>
+            <li lang="fr">Pilotage de dizaines de projets web et logiciels, du premier brief à la mise en ligne : cadrage, planning, budget et suivi.</li>
+            <li lang="en">Built long-term client relationships, turning business needs into clear technical requirements and keeping every stakeholder aligned.</li>
+            <li lang="fr">Relations clients sur la durée : traduire les besoins métier en exigences techniques claires et garder toutes les parties prenantes alignées.</li>
+            <li lang="en">Comfortable juggling several projects and deadlines at once — a habit that carries straight over to video production.</li>
+            <li lang="fr">À l'aise pour mener plusieurs projets et échéances de front — une habitude qui s'applique directement à la production vidéo.</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3 class="card__title">Graphic &amp; Video Production</h3>
+          <h3 class="card__title"><span lang="en">Multi-Platform Content Creation</span><span lang="fr">Création de contenus multiplateformes</span></h3>
           <ul class="bullet-list">
-            <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</li>
+            <li lang="en">Currently developing an independent outdoor video channel across YouTube, Instagram and TikTok, from concept and editorial line to publishing.</li>
+            <li lang="fr">Développement en cours d'une chaîne vidéo outdoor indépendante sur YouTube, Instagram et TikTok, du concept et de la ligne éditoriale jusqu'à la publication.</li>
+            <li lang="en">Content strategy built around documented field shoots: long-form episodes for YouTube, short vertical formats for social media.</li>
+            <li lang="fr">Stratégie de contenu construite autour de tournages documentés sur le terrain : épisodes longs pour YouTube, formats verticaux courts pour les réseaux sociaux.</li>
+            <li lang="en">Video enriched with route data and maps.</li>
+            <li lang="fr">Vidéos enrichies de données d'itinéraire et de cartes.</li>
           </ul>
 
-          <h3 class="card__title">Collaboration &amp; Leadership</h3>
+          <h3 class="card__title"><span lang="en">Community &amp; Brand Building</span><span lang="fr">Communauté &amp; construction de marque</span></h3>
           <ul class="bullet-list">
-            <li>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</li>
+            <li lang="en">Growing an engaged community through regular publishing and direct interaction across platforms.</li>
+            <li lang="fr">Développer une communauté engagée grâce à une publication régulière et à des échanges directs sur toutes les plateformes.</li>
+            <li lang="en">Long-term goal: turning the channel and its community into a brand.</li>
+            <li lang="fr">Objectif à long terme : faire de la chaîne et de sa communauté une marque.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="section">
-      <h2 class="section-title">Selected Projects</h2>
+    <section id="experience" class="section">
+      <h2 class="section-title"><span lang="en">Experience</span><span lang="fr">Expérience professionnelle</span></h2>
 
-      <article class="card card--interactive">
-        <h3 class="badge">Role</h3>
-        <ul class="inline-list">
-          <li><a href="#">Project</a></li>
+      <article class="card experience">
+        <header class="experience__head">
+          <h3 class="experience__role"><span lang="en">Head of Audiovisual Production</span><span lang="fr">Responsable de la production audiovisuelle</span> — Banque Populaire Alsace Lorraine Champagne</h3>
+          <span class="experience__meta">2018–2026</span>
+        </header>
+        <ul class="bullet-list bullet-list--muted">
+          <li lang="en">Ran the bank's video production: corporate films, tutorials, advertising spots and social media reels.</li>
+          <li lang="fr">Pilotage de la production vidéo de la banque : films institutionnels, tutoriels, spots publicitaires et reels pour les réseaux sociaux.</li>
+          <li lang="en">Wrote scripts in collaboration with internal clients.</li>
+          <li lang="fr">Rédaction des scripts en collaboration avec les clients internes.</li>
+          <li lang="en">Shot on site in the bank's offices, at client premises, on location and on the road, as well as in the studio.</li>
+          <li lang="fr">Tournages sur site dans les locaux de la banque, chez les clients, en extérieur et en déplacement, ainsi qu'en studio.</li>
+          <li lang="en">Ran live multicam capture and directing of auditorium conferences from the control room, recording the stage and projected content, and streaming live to broadcasters or via Teams/Zoom.</li>
+          <li lang="fr">Captation et réalisation multicaméra en direct des conférences en auditorium depuis la régie : enregistrement de la scène et des contenus projetés, diffusion en direct vers des diffuseurs ou via Teams/Zoom.</li>
+          <li lang="en">Handled post-production from edit to delivery.</li>
+          <li lang="fr">Postproduction, du montage à la livraison.</li>
+          <li lang="en">Set up and maintained a recording studio (hardware and software).</li>
+          <li lang="fr">Mise en place et maintenance d'un studio d'enregistrement (matériel et logiciels).</li>
+          <li lang="en">Managed external contractors on large-scale events.</li>
+          <li lang="fr">Gestion des prestataires externes sur les événements d'envergure.</li>
+          <li lang="en">Managed media archiving and backup, and the internal Microsoft Stream video portal.</li>
+          <li lang="fr">Gestion de l'archivage et de la sauvegarde des médias, et du portail vidéo interne Microsoft Stream.</li>
+        </ul>
+      </article>
+
+      <article class="card experience">
+        <header class="experience__head">
+          <h3 class="experience__role"><span lang="en">Director</span><span lang="fr">Directeur</span> — Pluzix</h3>
+          <span class="experience__meta">2007–2018</span>
+        </header>
+        <ul class="bullet-list bullet-list--muted">
+          <li lang="en">Strategic and administrative management of a digital agency.</li>
+          <li lang="fr">Gestion stratégique et administrative d'une agence digitale.</li>
+          <li lang="en">Business development: writing specifications, commercial proposals and quotes.</li>
+          <li lang="fr">Développement commercial : rédaction des cahiers des charges, des propositions commerciales et des devis.</li>
+          <li lang="en">Managed website and mobile app development projects and a team of 4.</li>
+          <li lang="fr">Gestion des projets de sites web et d'applications mobiles, et d'une équipe de 4 personnes.</li>
+          <li lang="en">Videographer: produced corporate videos for banking institutions.</li>
+          <li lang="fr">Vidéaste : réalisation de vidéos institutionnelles pour des établissements bancaires.</li>
+        </ul>
+      </article>
+
+      <article class="card experience">
+        <header class="experience__head">
+          <h3 class="experience__role"><span lang="en">Web Developer</span><span lang="fr">Développeur web</span> — Pluzix</h3>
+          <span class="experience__meta">2001–2007</span>
+        </header>
+        <ul class="bullet-list bullet-list--muted">
+          <li lang="en">Developed banking simulators, websites, intranets and online banking portals.</li>
+          <li lang="fr">Développement de simulateurs bancaires, de sites web, d'intranets et de portails de banque en ligne.</li>
+          <li lang="en">System administration on Windows and Linux.</li>
+          <li lang="fr">Administration système sous Windows et Linux.</li>
+          <li lang="en">Managed IT equipment and network.</li>
+          <li lang="fr">Gestion du parc informatique et du réseau.</li>
         </ul>
       </article>
     </section>
 
     <section id="education" class="section">
-      <h2 class="section-title">Education &amp; Training</h2>
+      <h2 class="section-title"><span lang="en">Education &amp; Training</span><span lang="fr">Formation</span></h2>
 
       <ul class="edu-list">
         <li class="edu-item">
           <span class="edu-item__year">2025</span> — LES GOBELINS, Campus Paris Saint-Marcel<br>
-          <em>After Effects: VFX &amp; 2D Compositing</em>
+          <em><span lang="en">After Effects: VFX &amp; 2D Compositing</span><span lang="fr">After Effects : VFX et compositing 2D</span></em>
         </li>
 
         <li class="edu-item">
           <span class="edu-item__year">2021</span> — LES GOBELINS, Campus Paris Saint-Marcel<br>
-          <em>Professional Studio Photography &amp; Lighting · Camera Operation · Audiovisual Journalism &amp; Reporting</em>
+          <em><span lang="en">Professional Studio Photography &amp; Lighting · Camera Operation · Audiovisual Journalism &amp; Reporting</span><span lang="fr">Photographie de studio et éclairage · Prise de vue caméra · Écriture journalistique audiovisuelle et reportage</span></em>
         </li>
 
         <li class="edu-item">
-          <span class="edu-item__year">2018–2020</span> — University of Lorraine<br>
-          <em>Development Training (Digital Media)</em>
+          <span class="edu-item__year">2000–2001</span> — <span lang="en">IUT de Metz (Institute of Technology)</span><span lang="fr">IUT de Metz</span><br>
+          <em><span lang="en">Licence (Bachelor's degree) in E-Commerce</span><span lang="fr">Licence Commerce électronique</span></em>
         </li>
 
         <li class="edu-item">
-          <span class="edu-item__year">2000–2001</span> — IUT de Metz (Institute of Technology)<br>
-          <em>Licence (Bachelor's degree) in E-Commerce</em>
-        </li>
-
-        <li class="edu-item">
-          <span class="edu-item__year">1999–2001</span> — University of Metz, Faculty of Mathematics, Computer Science &amp; Mechanics<br>
-          <em>DEUST T.I.C. — two-year university diploma in Information &amp; Communication Technologies</em>
+          <span class="edu-item__year">1999–2001</span> — <span lang="en">University of Metz, Faculty of Mathematics, Computer Science &amp; Mechanics</span><span lang="fr">Université de Metz, UFR Mathématiques, Informatique et Mécanique</span><br>
+          <em><span lang="en">DEUST T.I.C. — two-year university diploma in Information &amp; Communication Technologies</span><span lang="fr">DEUST T.I.C. — Technologies de l'information et de la communication (bac+2)</span></em>
         </li>
 
       </ul>
     </section>
 
-    <section id="experience" class="section">
-      <h2 class="section-title">Experience</h2>
+    <section id="projects" class="section">
+      <h2 class="section-title"><span lang="en">Selected Projects</span><span lang="fr">Projets choisis</span></h2>
 
-      <article class="card experience">
-        <header class="experience__head">
-          <h3 class="experience__role">Head of Audiovisual Production — Banque Populaire Alsace Lorraine Champagne</h3>
-          <span class="experience__meta">Metz | 2018–2026</span>
-        </header>
-        <ul class="bullet-list bullet-list--muted">
-          <li>Ran the bank's entire video production: corporate films, tutorials, advertising spots and social media reels.</li>
-          <li>Wrote scripts in collaboration with internal clients.</li>
-          <li>Shot on site in the bank's offices, at client premises, on location and on the road, as well as in the studio.</li>
-          <li>Ran live multicam capture and directing of auditorium conferences from the control room, recording the stage and projected content, and streaming live to broadcasters or via Teams/Zoom.</li>
-          <li>Handled post-production from edit to delivery.</li>
-          <li>Set up and maintained a recording studio (hardware and software).</li>
-          <li>Managed external contractors on large-scale events.</li>
-          <li>Managed media archiving and backup, and the internal Microsoft Stream video portal.</li>
-        </ul>
-      </article>
-
-      <article class="card experience">
-        <header class="experience__head">
-          <h3 class="experience__role">Director — Pluzix (web agency)</h3>
-          <span class="experience__meta">Metz | 2007–2018</span>
-        </header>
-        <ul class="bullet-list bullet-list--muted">
-          <li>Strategic and administrative management of the agency.</li>
-          <li>Business development: writing specifications, commercial proposals and quotes.</li>
-          <li>Managed website and mobile app development projects and a team of 4.</li>
-          <li>Videographer: produced corporate videos for banking institutions.</li>
-        </ul>
-      </article>
-
-      <article class="card experience">
-        <header class="experience__head">
-          <h3 class="experience__role">Web Developer — Pluzix</h3>
-          <span class="experience__meta">Metz | 2001–2007</span>
-        </header>
-        <ul class="bullet-list bullet-list--muted">
-          <li>Developed websites and intranets in ASP, PHP and SQL.</li>
-          <li>System administration on Windows and Linux.</li>
-          <li>Managed IT equipment and network.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section id="biography" class="section">
-      <h2 class="section-title">Biography</h2>
-
-      <div class="prose">
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <div class="gallery">
+        <figure class="gallery__item">
+          <img src="img/projects/interview-set-480.webp"
+               srcset="img/projects/interview-set-480.webp 480w, img/projects/interview-set-960.webp 960w"
+               sizes="(max-width: 600px) 95vw, 470px"
+               width="960" height="960" loading="lazy" decoding="async"
+               alt="Two-person interview being filmed in a bright attic lounge" data-alt-fr="Interview à deux filmée dans un salon lumineux sous les toits">
+        </figure>
+        <figure class="gallery__item">
+          <img src="img/projects/studio-shoot-2-480.webp"
+               srcset="img/projects/studio-shoot-2-480.webp 480w, img/projects/studio-shoot-2-960.webp 960w"
+               sizes="(max-width: 600px) 95vw, 470px"
+               width="960" height="960" loading="lazy" decoding="async"
+               alt="Multicam set for a two-person interview" data-alt-fr="Plateau multicaméra pour une interview à deux">
+        </figure>
+        <figure class="gallery__item gallery__item--wide">
+          <img src="img/projects/live-music-session-960.webp"
+               srcset="img/projects/live-music-session-960.webp 960w, img/projects/live-music-session-1920.webp 1920w"
+               sizes="(max-width: 960px) 95vw, 960px"
+               width="1920" height="864" loading="lazy" decoding="async"
+               alt="Live music session filmed in a bright atrium, Blackmagic camera in the foreground" data-alt-fr="Session musicale live filmée dans un atrium lumineux, caméra Blackmagic au premier plan">
+        </figure>
       </div>
     </section>
 
@@ -257,8 +334,8 @@
   </nav>
 
   <p class="site-footer__copy">
-    © <span id="year">2026</span> Jeremie E. Harter — Creative Media Producer<br>
-    Paris • Florence
+    © <span id="year">2026</span> Jeremie E. Harter — <span lang="en">Creative Media Producer</span><span lang="fr">Producteur audiovisuel</span><br>
+    Metz • Paris • Florence • Rome
   </p>
 </footer>
 
@@ -273,6 +350,56 @@
       a.href = 'mailto:' + address;
       if (a.hasAttribute('data-email-show')) a.textContent = address;
     });
+  })();
+
+  /* Theme (light/dark) and language (en/fr) switches, remembered in localStorage.
+     English and French texts sit side by side in the page (lang="en" / lang="fr");
+     the stylesheet shows only the current language. */
+  (function () {
+    const root = document.documentElement;
+    const isLight = () => root.getAttribute('data-theme') === 'light';
+    const isFr = () => root.getAttribute('data-lang') === 'fr';
+    const META = {
+      en: { title: 'Jeremie E. Harter — Creative Media Producer',
+            desc: 'Creative Media Producer & Editor with 15+ years in video production, post-production, and digital storytelling. Based in Metz, Paris, Florence and Rome.' },
+      fr: { title: 'Jeremie E. Harter — Producteur audiovisuel',
+            desc: 'Producteur audiovisuel et monteur, plus de 15 ans d\u2019expérience en production vidéo, postproduction et narration digitale. Basé à Metz, Paris, Florence et Rome.' }
+    };
+    const CV = {
+      en: { dark: 'doc/Resume_Jeremie_E_HARTER.PDF', light: 'doc/Resume_Jeremie_E_HARTER_light.PDF' },
+      fr: { dark: 'doc/CV_Jeremie_E_HARTER_FR.PDF', light: 'doc/CV_Jeremie_E_HARTER_FR_clair.PDF' }
+    };
+    const desc = document.querySelector('meta[name="description"]');
+    const cv = document.getElementById('cv-link');
+    const imgs = document.querySelectorAll('img[data-alt-fr]');
+    imgs.forEach((i) => { i.dataset.altEn = i.alt; });
+
+    const sync = () => {
+      const lang = isFr() ? 'fr' : 'en';
+      root.lang = lang;
+      document.title = META[lang].title;
+      if (desc) desc.content = META[lang].desc;
+      if (cv) cv.href = CV[lang][isLight() ? 'light' : 'dark'];
+      imgs.forEach((i) => { i.alt = lang === 'fr' ? i.dataset.altFr : i.dataset.altEn; });
+      document.querySelectorAll('.theme-toggle').forEach((b) => b.setAttribute('aria-label',
+        lang === 'fr' ? (isLight() ? 'Passer au thème sombre' : 'Passer au thème clair')
+                      : (isLight() ? 'Switch to dark theme' : 'Switch to light theme')));
+      document.querySelectorAll('.lang-toggle').forEach((b) => b.setAttribute('aria-label',
+        lang === 'fr' ? 'Read in English' : 'Lire en français'));
+    };
+    const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+
+    document.querySelectorAll('.theme-toggle').forEach((b) => b.addEventListener('click', () => {
+      if (isLight()) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
+      save('theme', isLight() ? 'light' : 'dark');
+      sync();
+    }));
+    document.querySelectorAll('.lang-toggle').forEach((b) => b.addEventListener('click', () => {
+      if (isFr()) root.removeAttribute('data-lang'); else root.setAttribute('data-lang', 'fr');
+      save('lang', isFr() ? 'fr' : 'en');
+      sync();
+    }));
+    sync();
   })();
 
   /* Mobile menu: toggle, close on link click or Escape */

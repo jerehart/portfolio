@@ -21,6 +21,20 @@
   --border-subtle: rgba(255, 255, 255, .06);
   --border-accent: rgba(255, 138, 0, .35);
   --surface-hover: rgba(255, 255, 255, .08);
+  --surface-soft: rgba(255, 255, 255, .03);
+  --text-strong: #fff;
+  --on-accent: #fff;
+  --accent-rgb: 255, 138, 0;   /* orange, for translucent tints */
+  --bg-rgb: 14, 16, 32;        /* page colour, for translucent bars */
+  --shadow: rgba(0, 0, 0, .35);
+  --shadow-strong: rgba(0, 0, 0, .4);
+  --raised: none;              /* extra relief on cards (light theme) */
+  --banner-glow: rgba(199, 109, 242, .45);
+  --page-glow:
+    radial-gradient(circle at 20% -20%, rgba(232, 83, 78, .06), transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(123, 203, 254, .05), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(199, 109, 242, .05), transparent 40%);
+  color-scheme: dark;
 
   /* Shape & motion */
   --radius-xs: 4px;
@@ -60,10 +74,7 @@ body {
   line-height: 1.6;
   color: var(--text-main);
   background-color: var(--bg-primary);
-  background-image:
-    radial-gradient(circle at 20% -20%, rgba(232, 83, 78, .06), transparent 40%),
-    radial-gradient(circle at 90% 10%, rgba(123, 203, 254, .05), transparent 40%),
-    radial-gradient(circle at 50% 100%, rgba(199, 109, 242, .05), transparent 40%);
+  background-image: var(--page-glow);
   background-attachment: fixed;
 }
 
@@ -93,12 +104,12 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 1rem;
   padding: .9rem 1.25rem;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .01));
+  background: var(--surface-soft);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   backdrop-filter: blur(8px) saturate(1.4);
   -webkit-backdrop-filter: blur(8px) saturate(1.4);
-  box-shadow: 0 1px 25px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .03);
+  box-shadow: 0 1px 25px var(--shadow);
 }
 
 .identity__name {
@@ -117,6 +128,9 @@ a { color: inherit; }
   color: var(--text-muted);
 }
 
+/* Text drawn over the banner image: wide screens only (see the 901px media query) */
+.banner-text { display: none; }
+
 .main-nav {
   display: flex;
   flex-wrap: wrap;
@@ -131,7 +145,7 @@ a { color: inherit; }
   color: var(--text-main);
   text-decoration: none;
   white-space: nowrap;
-  background-color: rgba(255, 255, 255, .03);
+  background-color: var(--surface-soft);
   border: 1px solid transparent;
   border-radius: 6px;
   transition:
@@ -143,9 +157,9 @@ a { color: inherit; }
 
 .main-nav a:hover,
 .topbar__nav a:hover {
-  color: #fff;
+  color: var(--text-strong);
   background-color: var(--surface-hover);
-  border-color: rgba(255, 138, 0, .4);
+  border-color: rgba(var(--accent-rgb), .4);
   transform: translateY(-1px);
 }
 
@@ -158,9 +172,9 @@ a { color: inherit; }
 /* Current section, set by the script */
 .main-nav a.is-active,
 .topbar__nav a.is-active {
-  color: #fff;
-  background-color: rgba(255, 138, 0, .12);
-  border-color: rgba(255, 138, 0, .5);
+  color: var(--text-strong);
+  background-color: rgba(var(--accent-rgb), .12);
+  border-color: rgba(var(--accent-rgb), .5);
 }
 
 /* Compact bar that slides in on wide screens once the banner is out of view */
@@ -219,7 +233,7 @@ a { color: inherit; }
   text-decoration: none;
   transition: color var(--duration) var(--easing);
 }
-.link-accent:hover { color: #fff; text-decoration: underline; }
+.link-accent:hover { color: var(--text-strong); text-decoration: underline; }
 
 /* Button */
 .btn {
@@ -227,16 +241,16 @@ a { color: inherit; }
   margin-top: .5rem;
   padding: .6rem 1.2rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--on-accent);
   text-decoration: none;
   background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-light));
   border-radius: 6px;
-  box-shadow: 0 4px 14px rgba(255, 138, 0, .3);
+  box-shadow: 0 4px 14px rgba(var(--accent-rgb), .3);
   transition: transform var(--duration) var(--easing), box-shadow var(--duration) var(--easing);
 }
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 138, 0, .45);
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), .45);
 }
 
 /* =========================== */
@@ -249,6 +263,7 @@ a { color: inherit; }
   background: var(--card-bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  box-shadow: var(--raised);
 }
 
 .card--interactive {
@@ -259,7 +274,7 @@ a { color: inherit; }
 }
 .card--interactive:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .06);
+  box-shadow: 0 8px 30px var(--shadow-strong);
   border-color: var(--border-accent);
 }
 
@@ -321,8 +336,8 @@ a { color: inherit; }
   text-transform: uppercase;
   letter-spacing: .14em;
   color: var(--accent-orange);
-  background: rgba(255, 138, 0, .06);
-  border: 1px solid rgba(255, 138, 0, .25);
+  background: rgba(var(--accent-rgb), .06);
+  border: 1px solid rgba(var(--accent-rgb), .25);
   border-radius: var(--radius-xs);
 }
 
@@ -343,6 +358,7 @@ a { color: inherit; }
   background: var(--card-bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
+  box-shadow: var(--raised);
   overflow-wrap: anywhere;
 }
 
@@ -361,6 +377,49 @@ a { color: inherit; }
   gap: .9rem;
 }
 .skill-grid .card { margin-bottom: 0; }
+
+/* =========================== */
+/* PROJECTS                    */
+/* =========================== */
+
+/* Two 4:3 photos side by side, the panoramic one full width below */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .9rem;
+  margin-bottom: .9rem;
+}
+
+.gallery__item {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+}
+.gallery__item--wide { grid-column: 1 / -1; }
+
+.gallery__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .4s var(--easing);
+}
+.gallery__item:hover img { transform: scale(1.03); }
+
+/* Pixel-art experiment: tiny images enlarged without smoothing */
+.gallery--pixel img { image-rendering: pixelated; }
+.gallery--compare { align-items: start; margin-bottom: 2rem; }
+.gallery--compare figcaption {
+  padding: .45rem .7rem;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+  .gallery { grid-template-columns: 1fr; }
+}
 
 /* =========================== */
 /* EDUCATION                   */
@@ -459,7 +518,7 @@ a { color: inherit; }
     position: sticky;
     top: .5rem;
     z-index: 20;
-    background-color: rgba(14, 16, 32, .85);
+    background-color: rgba(var(--bg-rgb), .85);
   }
 
   /* Dropdown menu in normal flow, below the name row */
@@ -473,6 +532,7 @@ a { color: inherit; }
   }
   .main-nav.is-open {
     display: flex;
+    flex-wrap: nowrap; /* one column, scrolls if the screen is short (landscape phones) */
     max-height: calc(100vh - 6rem);
     overflow-y: auto;
   }
@@ -498,12 +558,13 @@ a { color: inherit; }
     );
     background-size: cover;
     background-position: center;
+    border: 0; /* a translucent border over the photo shows as a dirty 1px outline */
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     /* Purple glow picks up the banner's tones */
     box-shadow:
-      0 24px 60px -24px rgba(199, 109, 242, .45),
-      0 8px 30px rgba(0, 0, 0, .4);
+      0 24px 60px -24px var(--banner-glow),
+      0 8px 30px var(--shadow-strong);
     animation: banner-in .8s var(--easing) both;
   }
 
@@ -516,16 +577,14 @@ a { color: inherit; }
     background: linear-gradient(200deg, rgba(14, 16, 32, .75) 0%, rgba(14, 16, 32, .25) 22%, transparent 40%);
   }
 
-  /* Soft inner vignette + thin light edge, so the photo sits in the dark page */
+  /* Soft inner vignette, so the photo sits in the dark page */
   .masthead::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     border-radius: inherit;
-    box-shadow:
-      inset 0 0 80px rgba(14, 16, 32, .55),
-      inset 0 1px 0 rgba(255, 255, 255, .08);
+    box-shadow: inset 0 0 80px rgba(14, 16, 32, .55);
   }
 
   /* Keep name + title for search engines and screen readers, hide them visually */
@@ -538,6 +597,61 @@ a { color: inherit; }
     white-space: nowrap;
   }
 
+  /* Title + name over the banner. Sizes are in banner pixels (--u = 1px of the
+     1920 x 788 image) so the text scales exactly with the picture. */
+  .masthead { container-type: inline-size; }
+  .banner-text {
+    --u: calc(100cqw / 1920);
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    font-family: "Noto Sans", var(--font-sans);
+    font-weight: 700;
+  }
+  .banner-text p { margin: 0; }
+
+  .banner-text__title {
+    position: absolute;
+    top: calc(94 * var(--u));
+    left: calc(372 * var(--u));
+    transform: translateX(-50%);
+    font-size: calc(86 * var(--u));
+    line-height: 1.372;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #5B8CFF 12%, #725EA5 88%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Dark translucent band: hugs the name, so it grows or shrinks with the text */
+  .banner-text__name {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: calc(35 * var(--u)) calc(34 * var(--u)) calc(53 * var(--u)) calc(69 * var(--u));
+    background: rgba(0, 0, 0, .52);
+    font-size: calc(136 * var(--u));
+    line-height: 1;
+    letter-spacing: -.005em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    /* Soft 'bloom' like the GIMP layer effect: a white stroke thickens the letters a little,
+       two blurred drop-shadows (on the span) give the hazy halo around them */
+    -webkit-text-stroke: calc(6 * var(--u)) #fff;
+    paint-order: stroke fill;
+  }
+  .banner-text__name span {
+    display: inline-block;
+    filter:
+      drop-shadow(0 0 calc(2 * var(--u)) rgba(255, 255, 255, .75))
+      drop-shadow(0 0 calc(5 * var(--u)) rgba(255, 255, 255, .35));
+  }
+
   .main-nav {
     position: absolute;
     z-index: 1;
@@ -547,18 +661,38 @@ a { color: inherit; }
     justify-content: flex-end;
   }
 
+  /* Over the photo the menu stays dark in both themes */
   .main-nav a {
     padding: .3rem .55rem;
     font-size: .75rem;
+    color: #EDE6DA;
     background-color: rgba(14, 16, 32, .55);
     border-color: rgba(255, 255, 255, .08);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
   }
 
-  .main-nav a:hover {
+  .main-nav a:hover,
+  .main-nav a.is-active {
+    color: #fff;
     background-color: rgba(14, 16, 32, .8);
+    border-color: rgba(255, 138, 0, .5);
   }
+  .main-nav .main-nav__cta { color: #FF8A00; }
+
+  /* Theme switch sits in the top-left corner of the banner */
+  .masthead .theme-toggle {
+    position: absolute;
+    z-index: 1;
+    top: .9rem;
+    left: .9rem;
+    color: #EDE6DA;
+    background-color: rgba(14, 16, 32, .55);
+    border-color: rgba(255, 255, 255, .15);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .masthead .theme-toggle:hover { color: #FF8A00; border-color: #FF8A00; }
 }
 
 @media (min-width: 901px) {
@@ -575,11 +709,11 @@ a { color: inherit; }
     height: 3.25rem;
     /* Align content with the page column */
     padding-inline: max(2.5%, calc((100% - 960px) / 2));
-    background-color: rgba(14, 16, 32, .82);
+    background-color: rgba(var(--bg-rgb), .85);
     backdrop-filter: blur(10px) saturate(1.4);
     -webkit-backdrop-filter: blur(10px) saturate(1.4);
     border-bottom: 1px solid var(--border-subtle);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, .35);
+    box-shadow: 0 4px 24px var(--shadow);
     transform: translateY(-100%);
     visibility: hidden;
     transition: transform .25s var(--easing), visibility .25s var(--easing);
@@ -612,7 +746,211 @@ a { color: inherit; }
   }
 }
 
+/* Medium screens: tighten the compact bar so all links fit on one line */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .topbar__nav { gap: .1rem; }
+  .topbar__nav a { padding: .3rem .32rem; font-size: .68rem; }
+}
+
 @keyframes banner-in {
   from { opacity: 0; transform: translateY(8px) scale(.99); }
   to   { opacity: 1; transform: none; }
+}
+
+/* =========================== */
+/* THEME SWITCH                */
+/* =========================== */
+
+/* Sun is shown in the dark theme (go light), moon in the light theme (go dark) */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: color var(--duration) var(--easing), border-color var(--duration) var(--easing);
+}
+.theme-toggle:hover { color: var(--accent-orange); border-color: var(--accent-orange); }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .icon-moon { display: none; }
+[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+.masthead__actions { display: flex; align-items: center; gap: .5rem; }
+.topbar__end { display: flex; align-items: center; gap: .5rem; }
+.topbar .theme-toggle { width: 1.75rem; height: 1.75rem; }
+
+/* =========================== */
+/* LIGHT THEME                 */
+/* =========================== */
+
+/* Parchment palette, after atarimania.com's light theme */
+:root[data-theme="light"] {
+  --bg-primary: #D0C4A4;
+  --bg-overlay: rgba(208, 196, 164, .98);
+  --card-bg: #DDD4B8;
+  --text-main: #2B2010;
+  --text-soft: #453922;
+  --text-muted: #5A4A2C;
+  --text-faint: #65553A;
+  --accent-red: #701C02;
+  --accent-orange: #5C3005;
+  --accent-orange-light: #7A5428;
+  --accent-cyan: #0E3F66;
+  --accent-purple: #921C28;
+  --border-subtle: rgba(97, 81, 44, .35);
+  --border-accent: rgba(92, 48, 5, .55);
+  --surface-hover: rgba(97, 81, 44, .12);
+  --surface-soft: rgba(97, 81, 44, .06);
+  --text-strong: #1E160A;
+  --on-accent: #F3EBD6;
+  --accent-rgb: 92, 48, 5;
+  --bg-rgb: 208, 196, 164;
+  --shadow: rgba(66, 48, 20, .18);
+  --shadow-strong: rgba(66, 48, 20, .28);
+  --raised: inset 0 1px 0 rgba(255, 251, 234, .6), 0 2px 4px rgba(66, 48, 20, .24);
+  --banner-glow: rgba(122, 84, 40, .45);
+  --page-glow:
+    radial-gradient(circle at 15% 0, rgba(90, 55, 20, .07), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(120, 70, 25, .06), transparent 45%);
+  color-scheme: light;
+}
+
+/* =========================== */
+/* SCROLLBARS                  */
+/* =========================== */
+
+/* Thumb uses the CV-button gradient of each theme; the track is a shade of the page. */
+:root {
+  --scroll-track: #0A0C18;
+  --scroll-thumb: linear-gradient(180deg, #FF8A00, #F79E4D);
+  --scroll-thumb-hover: linear-gradient(180deg, #FFA033, #FFB878);
+  --scroll-thumb-flat: #E8801A;      /* Firefox: plain colours only */
+}
+:root[data-theme="light"] {
+  --scroll-track: #C4B791;
+  --scroll-thumb: linear-gradient(180deg, #5C3005, #7A5428);
+  --scroll-thumb-hover: linear-gradient(180deg, #4A2604, #6A4520);
+  --scroll-thumb-flat: #6B4217;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 3px solid var(--scroll-track);   /* inset look: the thumb floats in the track */
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); border-width: 2px; }
+::-webkit-scrollbar-corner { background: var(--scroll-track); }
+
+/* Firefox (setting this in Chrome would switch off the rules above) */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--scroll-thumb-flat) var(--scroll-track); }
+}
+
+/* Light banner: parchment SD card, brown title (CV-button colour), parchment menu buttons */
+@media (min-width: 901px) {
+  :root[data-theme="light"] .banner-text__title {
+    background: none;
+    color: #5C3005;
+  }
+  :root[data-theme="light"] .masthead {
+    background-image: url("img/header_DSC00267-light-1920.webp");
+    background-image: image-set(
+      url("img/header_DSC00267-light-960.webp") 1x,
+      url("img/header_DSC00267-light-1920.webp") 2x
+    );
+  }
+  :root[data-theme="light"] .masthead::before {
+    background: linear-gradient(200deg, rgba(208, 196, 164, .7) 0%, rgba(208, 196, 164, .2) 22%, transparent 40%);
+  }
+  :root[data-theme="light"] .masthead::after {
+    box-shadow: inset 0 0 80px rgba(66, 48, 20, .35);
+  }
+  :root[data-theme="light"] .main-nav a,
+  :root[data-theme="light"] .masthead .theme-toggle {
+    color: #2B2010;
+    background-color: rgba(221, 212, 184, .82);
+    border-color: rgba(97, 81, 44, .45);
+  }
+  :root[data-theme="light"] .main-nav a:hover,
+  :root[data-theme="light"] .main-nav a.is-active {
+    color: #1E160A;
+    background-color: rgba(236, 228, 204, .95);
+    border-color: #5C3005;
+  }
+  :root[data-theme="light"] .main-nav .main-nav__cta { color: #701C02; }
+  :root[data-theme="light"] .masthead .theme-toggle:hover { color: #5C3005; border-color: #5C3005; }
+}
+
+/* =========================== */
+/* LANGUAGE                    */
+/* =========================== */
+
+/* Both languages are in the page; show only the current one (English by default) */
+:root:not([data-lang="fr"]) [lang="fr"] { display: none !important; }
+:root[data-lang="fr"] [lang="en"]:not(html) { display: none !important; }
+
+/* FR/EN switch: same look as the theme switch, shows the language you can go to */
+.lang-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: color var(--duration) var(--easing), border-color var(--duration) var(--easing);
+}
+.lang-toggle:hover { color: var(--accent-orange); border-color: var(--accent-orange); }
+.lang-toggle__to-en { display: none; }
+:root[data-lang="fr"] .lang-toggle__to-fr { display: none; }
+:root[data-lang="fr"] .lang-toggle__to-en { display: inline; }
+.topbar .lang-toggle { width: 1.75rem; height: 1.75rem; font-size: .66rem; }
+
+@media (min-width: 901px) {
+  /* Next to the theme switch, top-left corner of the banner */
+  .masthead .lang-toggle {
+    position: absolute;
+    z-index: 1;
+    top: .9rem;
+    left: calc(.9rem + 2rem + .4rem);
+    color: #EDE6DA;
+    background-color: rgba(14, 16, 32, .55);
+    border-color: rgba(255, 255, 255, .15);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .masthead .lang-toggle:hover { color: #FF8A00; border-color: #FF8A00; }
+  :root[data-theme="light"] .masthead .lang-toggle {
+    color: #2B2010;
+    background-color: rgba(221, 212, 184, .82);
+    border-color: rgba(97, 81, 44, .45);
+  }
+  :root[data-theme="light"] .masthead .lang-toggle:hover { color: #5C3005; border-color: #5C3005; }
+}
+
+/* Phones: keep name and the three header buttons on one row */
+@media (max-width: 900px) {
+  .masthead { flex-wrap: wrap; }
+  .identity { flex: 1 1 0; min-width: 0; }
+  .masthead__actions { gap: .35rem; }
+  .masthead .theme-toggle, .masthead .lang-toggle { width: 1.9rem; height: 1.9rem; }
+  .burger { width: 2.3rem; height: 2.3rem; }
 }
