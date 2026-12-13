@@ -9,11 +9,12 @@
   --bg-primary: #0E1020;
   --bg-overlay: rgba(14, 16, 32, .98);
   --card-bg: rgba(19, 22, 42, .7);
+  --fact-bg: rgba(44, 49, 84, .75);  /* lighter cards in "En bref" */
   --text-main: #EDE6DA;
   --text-soft: #c6c8d1;
   --text-muted: #9ca0b0;
   --text-faint: #8a8ca6;
-  --accent-red: #E8534E;
+  --accent-red: #5B8CFF;       /* section titles: same blue as "Creative" in the banner */
   --accent-orange: #FF8A00;
   --accent-orange-light: #F79E4D;
   --accent-cyan: #7BCBFE;
@@ -29,7 +30,7 @@
   --shadow: rgba(0, 0, 0, .35);
   --shadow-strong: rgba(0, 0, 0, .4);
   --raised: none;              /* extra relief on cards (light theme) */
-  --banner-glow: rgba(199, 109, 242, .45);
+  --banner-glow: rgba(199, 109, 242, .2);
   --spotlight: rgba(199, 109, 242, .12);
   --page-glow:
     radial-gradient(circle at 20% -20%, rgba(232, 83, 78, .06), transparent 40%),
@@ -179,8 +180,16 @@ a { color: inherit; }
 
 .main-nav .main-nav__cta,
 .topbar__nav .main-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
   font-weight: 600;
   color: var(--accent-orange);
+}
+.main-nav__cta svg { display: block; width: 1.1rem; height: 1.1rem; flex: none; }
+/* The word "Contact" shows only in the phone dropdown; elsewhere the envelope alone */
+@media (min-width: 901px) {
+  .main-nav__cta-label { display: none; }
 }
 
 /* Current section, set by the script */
@@ -231,6 +240,13 @@ a { color: inherit; }
   border-top: 1px solid var(--border-subtle);
 }
 
+/* First block under the header (Overview): no title, no separator line */
+.section--intro {
+  margin-top: 2rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .section-title {
   margin-bottom: 1.1rem;
   font-size: clamp(1rem, .4vw + .8rem, 1.6rem);
@@ -249,22 +265,26 @@ a { color: inherit; }
 }
 .link-accent:hover { color: var(--text-strong); text-decoration: underline; }
 
-/* Button */
+/* Button: plain, like the menu buttons, orange label like the envelope */
 .btn {
   display: inline-block;
   margin-top: .5rem;
-  padding: .6rem 1.2rem;
+  padding: .55rem 1.1rem;
   font-weight: 600;
-  color: var(--on-accent);
+  color: var(--accent-orange);
   text-decoration: none;
-  background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-light));
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
-  box-shadow: 0 4px 14px rgba(var(--accent-rgb), .3);
-  transition: transform var(--duration) var(--easing), box-shadow var(--duration) var(--easing);
+  transition:
+    background-color var(--duration) var(--easing),
+    border-color var(--duration) var(--easing),
+    transform var(--duration) var(--easing);
 }
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(var(--accent-rgb), .45);
+  background-color: var(--surface-hover);
+  border-color: rgba(var(--accent-rgb), .4);
+  transform: translateY(-1px);
 }
 
 /* =========================== */
@@ -369,7 +389,7 @@ a { color: inherit; }
 .fact {
   padding: .9rem 1.25rem;
   font-size: .85rem;
-  background: var(--card-bg);
+  background: var(--fact-bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   box-shadow: var(--raised);
@@ -532,8 +552,17 @@ a { color: inherit; }
   margin-top: 1rem;
   text-align: center;
   font-size: .8em;
-  color: var(--text-faint);
+  color: var(--accent-orange);
 }
+
+/* Footer in the banner title's colour: orange (dark), shirt blue (light) */
+.social-icons a { color: var(--accent-orange); }
+.social-icons a:hover,
+.social-icons a:focus-visible { color: var(--text-strong); }
+:root[data-theme="light"] .social-icons a,
+:root[data-theme="light"] .site-footer__copy { color: #1A4FB0; }
+:root[data-theme="light"] .social-icons a:hover,
+:root[data-theme="light"] .social-icons a:focus-visible { color: #0B3C8C; }
 
 /* =========================== */
 /* RESPONSIVE                  */
@@ -571,6 +600,7 @@ a { color: inherit; }
   .main-nav a { padding: .65rem .75rem; font-size: .9rem; }
 
   .section { margin-top: 2.5rem; padding-top: 2.5rem; }
+  .section--intro { margin-top: 1.5rem; padding-top: 0; }
 }
 
 @media (min-width: 901px) {
@@ -583,10 +613,10 @@ a { color: inherit; }
     padding: 0;
     overflow: hidden;
     background-color: var(--bg-primary);
-    background-image: url("img/header_DSC00267-1920.webp");
+    background-image: url("img/header_photo-1920.webp");
     background-image: image-set(
-      url("img/header_DSC00267-960.webp") 1x,
-      url("img/header_DSC00267-1920.webp") 2x
+      url("img/header_photo-960.webp") 1x,
+      url("img/header_photo-1920.webp") 2x
     );
     background-size: cover;
     background-position: center;
@@ -600,13 +630,16 @@ a { color: inherit; }
     animation: banner-in .8s var(--easing) both;
   }
 
-  /* Dark fade from the top-right corner, so the menu stays readable on the bright photo */
+  /* Dark fades: top-left behind the title, top-right behind the menu.
+     The name at the bottom left stays on the bare photo. */
   .masthead::before {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(200deg, rgba(14, 16, 32, .75) 0%, rgba(14, 16, 32, .25) 22%, transparent 40%);
+    background:
+      radial-gradient(ellipse 42% 80% at 0% 0%, rgba(14, 16, 32, .8), rgba(14, 16, 32, .45) 55%, transparent),
+      linear-gradient(200deg, rgba(14, 16, 32, .75) 0%, rgba(14, 16, 32, .25) 22%, transparent 40%);
   }
 
   /* Soft inner vignette, so the photo sits in the dark page */
@@ -645,27 +678,24 @@ a { color: inherit; }
 
   .banner-text__title {
     position: absolute;
-    top: calc(94 * var(--u));
-    left: calc(372 * var(--u));
-    transform: translateX(-50%);
+    /* Centred between the bottom of the top-left switches (.9rem + 2rem) and the top of
+       the name (~605 banner px); the 3 lines are 3 x 86 x 1.372 = 354 banner px tall */
+    top: calc((2.9rem + 251 * var(--u)) / 2);
+    left: calc(69 * var(--u)); /* lines up with the name below */
     font-size: calc(86 * var(--u));
     line-height: 1.372;
     letter-spacing: 0;
-    text-align: center;
+    text-align: left;
     white-space: nowrap;
-    background: linear-gradient(180deg, #5B8CFF 12%, #725EA5 88%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent-orange);
   }
 
-  /* Dark translucent band: hugs the name, so it grows or shrinks with the text */
+  /* Name over the photo, no backing band */
   .banner-text__name {
     position: absolute;
     left: 0;
     bottom: 0;
     padding: calc(35 * var(--u)) calc(34 * var(--u)) calc(53 * var(--u)) calc(69 * var(--u));
-    background: rgba(0, 0, 0, .52);
     font-size: calc(136 * var(--u));
     line-height: 1;
     letter-spacing: -.005em;
@@ -689,7 +719,7 @@ a { color: inherit; }
     z-index: 1;
     top: .9rem;
     right: .9rem;
-    left: 31%; /* clear of the "Creative Media Producer" text in the image */
+    left: 25%; /* clear of the "Creative Media Producer" title */
     justify-content: flex-end;
   }
 
@@ -824,34 +854,36 @@ a { color: inherit; }
 
 /* Parchment palette, after atarimania.com's light theme */
 :root[data-theme="light"] {
-  --bg-primary: #D0C4A4;
-  --bg-overlay: rgba(208, 196, 164, .98);
-  --card-bg: #DDD4B8;
+  --bg-primary: #F6F7FB;
+  --bg-overlay: rgba(246, 247, 251, .98);
+  --card-bg: rgba(255, 255, 255, .62);
+  --fact-bg: rgba(255, 255, 255, .85);
   --text-main: #2B2010;
   --text-soft: #453922;
   --text-muted: #5A4A2C;
   --text-faint: #65553A;
-  --accent-red: #701C02;
-  --accent-orange: #5C3005;
-  --accent-orange-light: #7A5428;
-  --accent-cyan: #0E3F66;
-  --accent-purple: #921C28;
-  --border-subtle: rgba(97, 81, 44, .35);
-  --border-accent: rgba(92, 48, 5, .55);
-  --surface-hover: rgba(97, 81, 44, .12);
-  --surface-soft: rgba(97, 81, 44, .06);
+  --accent-red: #1A4FB0;       /* section titles: same blue as "Creative Media Producer" */
+  --accent-orange: #1A4FB0;    /* bullets, CV button, highlights */
+  --accent-orange-light: #3D6FD6;
+  --accent-cyan: #1A4FB0;      /* links, education years */
+  --accent-purple: #1A4FB0;    /* education bullets */
+  --border-subtle: rgba(80, 90, 150, .18);
+  --border-accent: rgba(26, 79, 176, .55);
+  --surface-hover: rgba(80, 90, 150, .10);
+  --surface-soft: rgba(80, 90, 150, .05);
   --text-strong: #1E160A;
-  --on-accent: #F3EBD6;
-  --accent-rgb: 92, 48, 5;
-  --bg-rgb: 208, 196, 164;
+  --on-accent: #fff;
+  --accent-rgb: 26, 79, 176;
+  --bg-rgb: 246, 247, 251;
   --shadow: rgba(66, 48, 20, .18);
   --shadow-strong: rgba(66, 48, 20, .28);
-  --raised: inset 0 1px 0 rgba(255, 251, 234, .6), 0 2px 4px rgba(66, 48, 20, .24);
-  --banner-glow: rgba(122, 84, 40, .45);
-  --spotlight: rgba(140, 80, 20, .20);
+  --raised: 0 1px 2px rgba(40, 50, 110, .08), 0 4px 14px rgba(40, 50, 110, .06);
+  --banner-glow: rgba(26, 79, 176, .35);
+  --spotlight: rgba(60, 110, 220, .14);
   --page-glow:
-    radial-gradient(circle at 15% 0, rgba(90, 55, 20, .07), transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(120, 70, 25, .06), transparent 45%);
+    radial-gradient(ellipse at 95% -5%, rgba(120, 160, 255, .28), transparent 50%),
+    radial-gradient(ellipse at 0% 105%, rgba(190, 160, 255, .26), transparent 50%),
+    linear-gradient(200deg, #F3F6FF 0%, #F7F7FB 60%);
   color-scheme: light;
 }
 
@@ -867,10 +899,10 @@ a { color: inherit; }
   --scroll-thumb-flat: #E8801A;      /* Firefox: plain colours only */
 }
 :root[data-theme="light"] {
-  --scroll-track: #C4B791;
-  --scroll-thumb: linear-gradient(180deg, #5C3005, #7A5428);
-  --scroll-thumb-hover: linear-gradient(180deg, #4A2604, #6A4520);
-  --scroll-thumb-flat: #6B4217;
+  --scroll-track: #DCE3F2;
+  --scroll-thumb: linear-gradient(180deg, #1A4FB0, #3D6FD6);
+  --scroll-thumb-hover: linear-gradient(180deg, #123E8E, #2F5FC4);
+  --scroll-thumb-flat: #2A5CC0;
 }
 
 /* Chrome, Edge, Safari */
@@ -889,39 +921,51 @@ a { color: inherit; }
   html { scrollbar-color: var(--scroll-thumb-flat) var(--scroll-track); }
 }
 
-/* Light banner: parchment SD card, brown title (CV-button colour), parchment menu buttons */
 @media (min-width: 901px) {
-  :root[data-theme="light"] .banner-text__title {
-    background: none;
-    color: #5C3005;
+  /* Light banner: the photo alone (no SD card), blues taken from the shirt */
+  :root[data-theme="light"] .banner-text__title { color: #1A4FB0; }
+  /* Compact bar shown on scroll: same blue buttons as the menu over the banner */
+  :root[data-theme="light"] .topbar__name {
+    background-image: linear-gradient(90deg, #1A4FB0, #3D6FD6);
   }
-  :root[data-theme="light"] .masthead {
-    background-image: url("img/header_DSC00267-light-1920.webp");
-    background-image: image-set(
-      url("img/header_DSC00267-light-960.webp") 1x,
-      url("img/header_DSC00267-light-1920.webp") 2x
-    );
+  :root[data-theme="light"] .topbar__nav a,
+  :root[data-theme="light"] .topbar .theme-toggle,
+  :root[data-theme="light"] .topbar .lang-toggle {
+    color: #0B3C8C;
+    background-color: rgba(205, 222, 255, .62);
+    border-color: rgba(26, 79, 176, .35);
   }
+  :root[data-theme="light"] .topbar__nav a:hover,
+  :root[data-theme="light"] .topbar__nav a.is-active {
+    color: #082C6A;
+    background-color: rgba(220, 232, 255, .85);
+    border-color: #1A4FB0;
+  }
+  :root[data-theme="light"] .topbar__nav .main-nav__cta { color: #1A4FB0; }
+  :root[data-theme="light"] .topbar .theme-toggle:hover,
+  :root[data-theme="light"] .topbar .lang-toggle:hover { color: #1A4FB0; border-color: #1A4FB0; }
   :root[data-theme="light"] .masthead::before {
-    background: linear-gradient(200deg, rgba(208, 196, 164, .7) 0%, rgba(208, 196, 164, .2) 22%, transparent 40%);
+    background:
+      radial-gradient(ellipse 42% 80% at 0% 0%, rgba(246, 247, 251, .85), rgba(246, 247, 251, .5) 55%, transparent),
+      linear-gradient(200deg, rgba(246, 247, 251, .55) 0%, rgba(246, 247, 251, .15) 22%, transparent 40%);
   }
   :root[data-theme="light"] .masthead::after {
-    box-shadow: inset 0 0 80px rgba(66, 48, 20, .35);
+    box-shadow: inset 0 0 80px rgba(40, 50, 110, .25);
   }
   :root[data-theme="light"] .main-nav a,
   :root[data-theme="light"] .masthead .theme-toggle {
-    color: #2B2010;
-    background-color: rgba(221, 212, 184, .82);
-    border-color: rgba(97, 81, 44, .45);
+    color: #0B3C8C;
+    background-color: rgba(205, 222, 255, .62);
+    border-color: rgba(26, 79, 176, .35);
   }
   :root[data-theme="light"] .main-nav a:hover,
   :root[data-theme="light"] .main-nav a.is-active {
-    color: #1E160A;
-    background-color: rgba(236, 228, 204, .95);
-    border-color: #5C3005;
+    color: #082C6A;
+    background-color: rgba(220, 232, 255, .85);
+    border-color: #1A4FB0;
   }
-  :root[data-theme="light"] .main-nav .main-nav__cta { color: #701C02; }
-  :root[data-theme="light"] .masthead .theme-toggle:hover { color: #5C3005; border-color: #5C3005; }
+  :root[data-theme="light"] .main-nav .main-nav__cta { color: #1A4FB0; }
+  :root[data-theme="light"] .masthead .theme-toggle:hover { color: #1A4FB0; border-color: #1A4FB0; }
 }
 
 /* =========================== */
@@ -972,11 +1016,11 @@ a { color: inherit; }
   }
   .masthead .lang-toggle:hover { color: #FF8A00; border-color: #FF8A00; }
   :root[data-theme="light"] .masthead .lang-toggle {
-    color: #2B2010;
-    background-color: rgba(221, 212, 184, .82);
-    border-color: rgba(97, 81, 44, .45);
+    color: #0B3C8C;
+    background-color: rgba(205, 222, 255, .62);
+    border-color: rgba(26, 79, 176, .35);
   }
-  :root[data-theme="light"] .masthead .lang-toggle:hover { color: #5C3005; border-color: #5C3005; }
+  :root[data-theme="light"] .masthead .lang-toggle:hover { color: #1A4FB0; border-color: #1A4FB0; }
 }
 
 /* Phones: keep name and the three header buttons on one row */
