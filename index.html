@@ -126,29 +126,53 @@
       <a href="#overview" class="main-nav__cta" data-email title="Contact" aria-label="Contact">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg><span class="main-nav__cta-label">Contact</span>
       </a>
+      <a href="#bike-game" class="main-nav__play" title="Mini-game" aria-label="Mini-game">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.2 6.5h9.6a4.3 4.3 0 0 1 4.2 3.4l1 5.1a2.6 2.6 0 0 1-4.5 2.2L15.6 15H8.4l-1.9 2.2A2.6 2.6 0 0 1 2 15l1-5.1a4.3 4.3 0 0 1 4.2-3.4z"/><path d="M7.5 9.3v3.4M5.8 11h3.4"/><circle cx="15.6" cy="10" r=".4" fill="currentColor"/><circle cx="17.6" cy="12" r=".4" fill="currentColor"/></svg><span class="main-nav__cta-label"><span lang="en">Mini-game</span><span lang="fr">Mini-jeu</span></span>
+      </a>
     </nav>
   </header>
 
   <main>
 
     <section id="overview" class="section section--intro">
-      <div class="factsheet">
-        <div class="fact">
-          <span class="fact__label"><span lang="en">Location</span><span lang="fr">Localisation</span></span>
-          <span lang="en">France: Paris, Metz<br>Italy: Florence, Rome</span><span lang="fr">France : Paris, Metz<br>Italie : Florence, Rome</span>
+      <div class="intro">
+        <div class="intro__main">
+          <p class="intro__pitch"><span lang="en">Producer &amp; editor — 15+ years of video for advertising, social media, corporate communication and large events, from the shoot to the final cut.</span><span lang="fr">Producteur et monteur — plus de 15 ans de vidéo pour la publicité, les réseaux sociaux, la communication d'entreprise et les grands événements, du tournage au montage final.</span></p>
+          <div class="intro__bar">
+            <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2JTRAvsouuyNPIXimMEqjrmK6cjBA6dlv5NlPaMvRfe9zM6yfVxOyj2XAMHFu1rwvChE5Xza9e" class="intro__avail intro__book" target="_blank" rel="noopener noreferrer" data-booking><span class="intro__dot" aria-hidden="true"></span><span lang="en">Available · Book a call</span><span lang="fr">Disponible · Prendre rendez-vous</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></a>
+            <p class="intro__places"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Paris · Metz · Florence · Rome</span></p>
+          </div>
+          <div class="intro__ctas">
+            <a href="#overview" class="intro__btn intro__btn--main" data-email><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg><span lang="en">Get in touch</span><span lang="fr">Me contacter</span></a>
+          </div>
         </div>
-        <div class="fact">
-          <span class="fact__label"><span lang="en">Title</span><span lang="fr">Poste</span></span>
-          <span lang="en">Creative Media Producer</span><span lang="fr">Producteur audiovisuel</span>
-        </div>
-        <div class="fact">
-          <span class="fact__label"><span lang="en">Availability</span><span lang="fr">Disponibilité</span></span>
-          <span lang="en">Contract, full &amp; part‑time</span><span lang="fr">Mission, temps plein ou partiel</span>
-        </div>
-        <div class="fact">
-          <span class="fact__label">Email</span>
-          <a href="#overview" class="link-accent" data-email data-email-show>jeremie.harter [at] gmail [dot] com</a>
-        </div>
+
+        <!-- News: newest first; the list scrolls, about three items show at once -->
+        <aside class="news" aria-labelledby="news-title">
+          <h2 class="news__title" id="news-title"><span lang="en">News</span><span lang="fr">Actualités</span></h2>
+          <ol class="news__list" tabindex="0">
+            <li class="news__item">
+              <time datetime="2026-12-11"><span lang="en">Fri, Dec 11</span><span lang="fr">ven. 11 déc.</span></time>
+              <p><span lang="en">New portfolio online, with a small bike mini-game at the bottom of the page</span><span lang="fr">Nouveau portfolio en ligne, avec un petit mini-jeu de vélo en bas de page</span></p>
+            </li>
+            <li class="news__item news__item--wip">
+              <time datetime="2026-12-03"><span lang="en">Thu, Dec 3</span><span lang="fr">jeu. 3 déc.</span></time>
+              <p><span class="news__tag"><span lang="en">In progress</span><span lang="fr">En cours</span></span><span lang="en">Developing an Android game</span><span lang="fr">Développement d'un jeu Android</span></p>
+            </li>
+            <li class="news__item">
+              <time datetime="2026-11-25"><span lang="en">Wed, Nov 25</span><span lang="fr">mer. 25 nov.</span></time>
+              <p><span lang="en">First video online on the MacDJ channel</span><span lang="fr">Première vidéo en ligne sur la chaîne MacDJ</span></p>
+            </li>
+            <li class="news__item">
+              <time datetime="2026-11-17"><span lang="en">Tue, Nov 17</span><span lang="fr">mar. 17 nov.</span></time>
+              <p><span lang="en">Launch of the MacDJ channel</span><span lang="fr">Lancement de la chaîne MacDJ</span></p>
+            </li>
+            <li class="news__item news__item--wip">
+              <time datetime="2026-11-09"><span lang="en">Mon, Nov 9</span><span lang="fr">lun. 9 nov.</span></time>
+              <p><span class="news__tag"><span lang="en">In progress</span><span lang="fr">En cours</span></span><span lang="en">Preparing the channel's launch video</span><span lang="fr">Préparation de la vidéo de lancement de la chaîne</span></p>
+            </li>
+          </ol>
+        </aside>
       </div>
     </section>
 
@@ -161,10 +185,6 @@
         <p lang="en">My background in software development and digital agency management gives me strong technical and business expertise that I bring to video production. I spent 6 years as a developer before running a digital agency for 11 years, managing a team, budgets, clients, projects and technical operations. I speak both "client" and "engineer": this lets me bridge creative, technical and production requirements, working comfortably with both clients and technical teams.</p>
         <p lang="fr">Mon parcours dans le développement logiciel et la direction d'une agence digitale m'apporte une solide expertise technique et commerciale, que je mets au service de la production vidéo. J'ai été développeur pendant 6 ans avant de diriger une agence digitale pendant 11 ans : équipe, budgets, clients, projets et exploitation technique. Je parle aussi bien le langage du client que celui de l'ingénieur : je fais le lien entre les exigences créatives, techniques et de production, et je travaille à l'aise avec les clients comme avec les équipes techniques.</p>
       </div>
-
-      <a href="doc/Resume_Jeremie_E_HARTER.PDF" class="btn" id="cv-link" target="_blank" rel="noopener noreferrer">
-        📄 <span lang="en">Download Resume (PDF)</span><span lang="fr">Télécharger le CV (PDF)</span>
-      </a>
     </section>
 
     <section id="biography" class="section">
@@ -337,7 +357,7 @@
     </section>
 
     <section id="projects" class="section">
-      <h2 class="section-title"><span lang="en">Selected Projects</span><span lang="fr">Projets choisis</span></h2>
+      <h2 class="section-title"><span lang="en">Selected Projects</span><span lang="fr">Projets</span></h2>
 
       <div class="gallery gallery--pixel">
         <figure class="gallery__item">
@@ -357,11 +377,41 @@
 
   </main>
 
+  <!-- Back to top: shows once the page is scrolled down -->
+  <a href="#" class="to-top" aria-label="Back to top / Haut de page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
+
+  <!-- Booking: Google Calendar appointment schedule, opened over the page -->
+  <dialog class="booking" id="booking" aria-labelledby="booking-title">
+    <div class="booking__head">
+      <h2 class="booking__title" id="booking-title"><span lang="en">Book a call · 1 hour, Google Meet</span><span lang="fr">Prendre rendez-vous · 1 h, Google Meet</span></h2>
+      <a class="booking__out" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2JTRAvsouuyNPIXimMEqjrmK6cjBA6dlv5NlPaMvRfe9zM6yfVxOyj2XAMHFu1rwvChE5Xza9e" target="_blank" rel="noopener noreferrer"><span lang="en">Open in a new tab</span><span lang="fr">Ouvrir dans un onglet</span></a>
+      <button type="button" class="booking__close" aria-label="Close / Fermer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <iframe class="booking__frame" title="Google Calendar appointment booking" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2JTRAvsouuyNPIXimMEqjrmK6cjBA6dlv5NlPaMvRfe9zM6yfVxOyj2XAMHFu1rwvChE5Xza9e?gv=true" loading="lazy"></iframe>
+  </dialog>
+
 </div>
 
 <div class="spotlight" aria-hidden="true"></div>
 
 <footer class="site-footer">
+  <!-- Mini-game (js/bike-game.js), reached from the gamepad link in the menu -->
+  <div class="bike-game" id="bike-game">
+    <canvas tabindex="0" role="img" aria-label="Mini-game: a bike jumping over obstacles in front of Metz, Paris, Florence and Rome. Press Z or Space to jump."></canvas>
+    <button type="button" class="bike-game__play">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+      <span lang="en">Play</span><span lang="fr">Jouer</span>
+    </button>
+    <button type="button" class="bike-game__music" aria-pressed="true">
+      <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+    </button>
+    <p class="bike-game__help">
+      <span class="bike-game__keys"><span lang="en"><kbd>Space</kbd>, <kbd>Z</kbd> or <kbd>↑</kbd> jump (hold to jump higher) · <kbd>Esc</kbd> pause · <kbd>M</kbd> music</span><span lang="fr"><kbd>Espace</kbd>, <kbd>Z</kbd> ou <kbd>↑</kbd> sauter (maintenir pour sauter plus haut) · <kbd>Échap</kbd> pause · <kbd>M</kbd> musique</span></span>
+      <span class="bike-game__tap"><span lang="en">Tap the game to jump · hold to jump higher</span><span lang="fr">Touchez le jeu pour sauter · maintenez pour sauter plus haut</span></span>
+    </p>
+  </div>
+
   <nav aria-label="Social">
     <ul class="social-icons">
       <li><a href="https://www.youtube.com/@jharter" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
@@ -391,7 +441,10 @@
     const address = rev('retrah.eimerej') + '@' + rev('moc.liamg');
     document.querySelectorAll('a[data-email]').forEach((a) => {
       a.href = 'mailto:' + address;
-      if (a.hasAttribute('data-email-show')) a.textContent = address;
+      if (a.hasAttribute('data-email-show')) {      // may wrap after the @, never mid-word
+        const [user, host] = address.split('@');
+        a.replaceChildren(user + '@', document.createElement('wbr'), host);
+      }
     });
   })();
 
@@ -408,12 +461,7 @@
       fr: { title: 'Jeremie E. Harter — Producteur audiovisuel',
             desc: 'Producteur audiovisuel et monteur, plus de 15 ans d\u2019expérience en production vidéo, postproduction et narration digitale. Basé à Metz, Paris, Florence et Rome.' }
     };
-    const CV = {
-      en: { dark: 'doc/Resume_Jeremie_E_HARTER.PDF', light: 'doc/Resume_Jeremie_E_HARTER_light.PDF' },
-      fr: { dark: 'doc/CV_Jeremie_E_HARTER_FR.PDF', light: 'doc/CV_Jeremie_E_HARTER_FR_clair.PDF' }
-    };
     const desc = document.querySelector('meta[name="description"]');
-    const cv = document.getElementById('cv-link');
     const imgs = document.querySelectorAll('img[data-alt-fr]');
     imgs.forEach((i) => { i.dataset.altEn = i.alt; });
 
@@ -422,7 +470,6 @@
       root.lang = lang;
       document.title = META[lang].title;
       if (desc) desc.content = META[lang].desc;
-      if (cv) cv.href = CV[lang][isLight() ? 'light' : 'dark'];
       imgs.forEach((i) => { i.alt = lang === 'fr' ? i.dataset.altFr : i.dataset.altEn; });
       document.querySelectorAll('.theme-toggle').forEach((b) => b.setAttribute('aria-label',
         lang === 'fr' ? (isLight() ? 'Passer au thème sombre' : 'Passer au thème clair')
@@ -518,5 +565,61 @@
   })();
 </script>
 
+<script>
+  /* News box: scrolls slowly by itself while the pointer rests on it */
+  (() => {
+    const list = document.querySelector('.news__list');
+    if (!list || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const SPEED = 14;                 // px per second
+    let raf = 0, last = 0, pos = 0, pause = 0;
+    const step = (t) => {
+      const dt = last ? (t - last) / 1000 : 0;
+      last = t;
+      const max = list.scrollHeight - list.clientHeight;
+      if (pause > 0) pause -= dt;
+      else if (pos < 0) { list.scrollTo({ top: 0, behavior: 'smooth' }); pos = 0; pause = 1.5; }
+      else if (list.scrollTop >= max - 1) { pause = 1.5; pos = -1; }   // wait at the bottom, then back to the top
+      else { pos += SPEED * dt; list.scrollTop = pos; }
+      raf = requestAnimationFrame(step);
+    };
+    const start = () => { if (!raf) { last = 0; pos = list.scrollTop; pause = .6; raf = requestAnimationFrame(step); } };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    list.addEventListener('mouseenter', start);
+    list.addEventListener('mouseleave', stop);
+    list.addEventListener('wheel', stop, { passive: true });   // the visitor takes over
+  })();
+</script>
+<script>
+  /* Booking dialog: the Google calendar loads only when it is opened */
+  (() => {
+    const dlg = document.getElementById('booking');
+    if (!dlg || !dlg.showModal) return;          // old browsers: the link opens the page in a new tab
+    const frame = dlg.querySelector('iframe');
+    document.querySelectorAll('[data-booking]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!frame.src) frame.src = frame.dataset.src;
+      dlg.showModal();
+    }));
+    dlg.querySelector('.booking__close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // click outside the box
+  })();
+</script>
+<script>
+  /* Back-to-top arrow: hidden near the top, smooth scroll unless motion is reduced */
+  (() => {
+    const b = document.querySelector('.to-top');
+    if (!b) return;
+    const show = () => b.classList.toggle('is-shown', scrollY > 200);   // as soon as the header starts leaving the screen
+    addEventListener('scroll', show, { passive: true });
+    show();
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+      b.blur();
+    });
+  })();
+</script>
+<script src="js/bike-game.js" defer></script>
 </body>
 </html>

@@ -10,6 +10,16 @@
   --bg-overlay: rgba(14, 16, 32, .98);
   --card-bg: rgba(19, 22, 42, .7);
   --fact-bg: rgba(44, 49, 84, .75);  /* lighter cards in "En bref" */
+  --footer-ink: #8E97C8;            /* footer icons + text: same hue as --fact-bg, lighter */
+  --footer-ink-hover: #D3D8F2;
+  --fact-bg-hover: rgba(66, 74, 126, .85);     /* overview cards on hover */
+  --fact-border-hover: rgba(142, 151, 200, .5);
+  --game-rider: #FF8A00;      /* mini-game: rider = banner title colour */
+  --game-ink: #D3D8F2;        /* bike */
+  --game-ground: #8E97C8;
+  --game-far: rgba(142, 151, 200, .22);
+  --game-mound: #8E97C8;
+  --game-roller: #C76DF2;
   --text-main: #EDE6DA;
   --text-soft: #c6c8d1;
   --text-muted: #9ca0b0;
@@ -179,14 +189,17 @@ a { color: inherit; }
 }
 
 .main-nav .main-nav__cta,
-.topbar__nav .main-nav__cta {
+.topbar__nav .main-nav__cta,
+.main-nav .main-nav__play,
+.topbar__nav .main-nav__play {
   display: inline-flex;
   align-items: center;
   gap: .45rem;
   font-weight: 600;
   color: var(--accent-orange);
 }
-.main-nav__cta svg { display: block; width: 1.1rem; height: 1.1rem; flex: none; }
+.main-nav__cta svg,
+.main-nav__play svg { display: block; width: 1.1rem; height: 1.1rem; flex: none; }
 /* The word "Contact" shows only in the phone dropdown; elsewhere the envelope alone */
 @media (min-width: 901px) {
   .main-nav__cta-label { display: none; }
@@ -264,28 +277,6 @@ a { color: inherit; }
   transition: color var(--duration) var(--easing);
 }
 .link-accent:hover { color: var(--text-strong); text-decoration: underline; }
-
-/* Button: plain, like the menu buttons, orange label like the envelope */
-.btn {
-  display: inline-block;
-  margin-top: .5rem;
-  padding: .55rem 1.1rem;
-  font-weight: 600;
-  color: var(--accent-orange);
-  text-decoration: none;
-  background-color: var(--surface-soft);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
-  transition:
-    background-color var(--duration) var(--easing),
-    border-color var(--duration) var(--easing),
-    transform var(--duration) var(--easing);
-}
-.btn:hover {
-  background-color: var(--surface-hover);
-  border-color: rgba(var(--accent-rgb), .4);
-  transform: translateY(-1px);
-}
 
 /* =========================== */
 /* CARDS & LISTS (shared)      */
@@ -376,29 +367,317 @@ a { color: inherit; }
 }
 
 /* =========================== */
-/* OVERVIEW                    */
+/* OVERVIEW: pitch + news      */
 /* =========================== */
 
-.factsheet {
+/* Left: pitch, availability, contact. Right: the news box, as tall as the left. */
+.intro {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: .8rem;
-  margin-bottom: 1.5rem;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: stretch;
+  padding-top: .5rem;
+}
+.intro__pitch {
+  max-width: 44ch;
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.1rem, 1.1vw + .85rem, 1.45rem);
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+.intro__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; }
+.intro__avail {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0;
+  padding: .3rem .8rem .3rem .65rem;
+  font-size: .85rem;
+  color: var(--text-main);
+  background: var(--fact-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+}
+.intro__dot {
+  width: .55rem; height: .55rem; flex: none;
+  border-radius: 50%;
+  background: #3DDC84;
+  box-shadow: 0 0 0 0 rgba(61, 220, 132, .6);
+  animation: intro-pulse 2.4s infinite;
+}
+@keyframes intro-pulse { 70% { box-shadow: 0 0 0 .5rem rgba(61, 220, 132, 0); } 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); } }
+:root[data-theme="light"] .intro__dot { background: #18A957; }
+.intro__places {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 0;
+  font-size: .85rem;
+  color: var(--footer-ink);
+}
+.intro__places svg { width: 1rem; height: 1rem; flex: none; }
+.intro__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; margin-top: 1.3rem; }
+.intro__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.6rem;
+  padding: .55rem 1.1rem;
+  font-weight: 600;
+  font-size: .9rem;
+  color: #0E1020;
+  text-decoration: none;
+  background: var(--accent-orange);
+  border: 1px solid var(--accent-orange);
+  border-radius: 8px;
+  transition: transform var(--duration) var(--easing), background-color var(--duration) var(--easing);
+}
+.intro__btn svg { width: 1.05rem; height: 1.05rem; flex: none; }
+.intro__btn:hover { transform: translateY(-1px); background: #FFA033; border-color: #FFA033; }
+:root[data-theme="light"] .intro__btn { color: #fff; background: #1A4FB0; border-color: #1A4FB0; }
+:root[data-theme="light"] .intro__btn:hover { background: #0B3C8C; border-color: #0B3C8C; }
+
+/* "Available · Book a call": the availability pill, made clickable */
+.intro__book {
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--easing), border-color var(--duration) var(--easing), transform var(--duration) var(--easing);
+}
+.intro__book svg { width: 1rem; height: 1rem; flex: none; color: var(--accent-orange); }
+.intro__book:hover { background: var(--fact-bg-hover); border-color: var(--fact-border-hover); transform: translateY(-1px); }
+:root[data-theme="light"] .intro__book svg { color: #1A4FB0; }
+
+/* Back-to-top arrow, bottom right */
+.to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--accent-orange);
+  background: var(--fact-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(.5rem);
+  transition: opacity var(--duration) var(--easing), transform var(--duration) var(--easing),
+              visibility var(--duration), background-color var(--duration) var(--easing);
+}
+.to-top.is-shown { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--fact-bg-hover); border-color: var(--fact-border-hover); transform: translateY(-2px); }
+.to-top svg { width: 1.25rem; height: 1.25rem; }
+:root[data-theme="light"] .to-top { color: #1A4FB0; box-shadow: 0 6px 18px rgba(26, 40, 80, .15); }
+
+/* Booking dialog */
+.booking {
+  width: min(960px, 100vw - 2rem);
+  height: min(780px, 100dvh - 2rem);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  color: var(--text-main);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  overflow: hidden;
+}
+.booking[open] { display: flex; flex-direction: column; }
+.booking::backdrop { background: rgba(8, 10, 24, .6); backdrop-filter: blur(3px); }
+:root[data-theme="light"] .booking::backdrop { background: rgba(26, 40, 80, .35); }
+.booking__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .6rem .6rem .6rem 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.booking__title { flex: 1; margin: 0; font-size: .95rem; font-weight: 600; color: var(--text-strong); }
+.booking__out { font-size: .8rem; color: var(--footer-ink); }
+.booking__out:hover { color: var(--text-strong); }
+:root[data-theme="light"] .booking__out { color: #1A4FB0; }
+.booking__close {
+  display: grid; place-items: center;
+  width: 2.3rem; height: 2.3rem;
+  padding: 0;
+  color: var(--text-main);
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.booking__close:hover { background: var(--surface-hover); }
+.booking__close svg { width: 1.1rem; height: 1.1rem; }
+.booking__frame { flex: 1; width: 100%; border: 0; background: #fff; }
+@media (max-width: 600px) {
+  .booking { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+  .booking__title { font-size: .85rem; }
+  .booking__out { display: none; }
 }
 
-.fact {
-  padding: .9rem 1.25rem;
-  font-size: .85rem;
+/* News box: the list scrolls inside; its content never sets the box's height */
+.news {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 15rem;
   background: var(--fact-bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   box-shadow: var(--raised);
-  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+.news__title {
+  flex: none;
+  margin: 0;
+  padding: .7rem 1.1rem .55rem;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent-red);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.news__list {
+  position: absolute;
+  inset: 2.35rem 0 0;
+  margin: 0;
+  padding: 0 1.1rem;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* soft fade at the bottom: there is more below */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.6rem), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 1.6rem), transparent);
+}
+.news__list:focus-visible { outline: 2px solid var(--fact-border-hover); outline-offset: -2px; }
+.news__item { padding: .7rem 0; border-bottom: 1px solid var(--border-subtle); }
+.news__item:last-child { border-bottom: 0; padding-bottom: 1.6rem; }
+.news__item time {
+  display: block;
+  margin-bottom: .2rem;
+  font-size: .72rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--footer-ink);
+}
+.news__item p { margin: 0; font-size: .88rem; line-height: 1.45; color: var(--text-main); }
+.news__tag {
+  display: inline-block;
+  margin-right: .45rem;
+  padding: .05rem .45rem;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  vertical-align: .1em;
+  color: var(--accent-orange);
+  border: 1px solid rgba(255, 138, 0, .45);
+  border-radius: 999px;
+}
+:root[data-theme="light"] .news__tag { color: #1A4FB0; border-color: rgba(26, 79, 176, .4); }
+
+/* Narrow screens: news under the pitch, about three items tall */
+@media (max-width: 900px) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  .news { min-height: 0; height: 17rem; }
 }
 
-.fact__label {
+/* =========================== */
+/* MINI-GAME (bike-game.js)    */
+/* =========================== */
+
+/* In the footer, above the social icons */
+.bike-game {
+  position: relative;
+  width: min(95%, 960px);
+  margin: 0 auto 2.5rem;
+}
+/* Stopped game: a Play button over the canvas */
+.bike-game__play {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem 1.1rem .55rem .9rem;
+  font: 600 .85rem var(--font-mono);
+  color: var(--game-rider);
+  background: var(--fact-bg);
+  border: 1px solid var(--game-rider);
+  border-radius: 999px;
+  box-shadow: var(--raised);
+  cursor: pointer;
+  transition: transform var(--duration) var(--easing), background-color var(--duration) var(--easing);
+}
+.bike-game__play svg { width: 1.1rem; height: 1.1rem; }
+.bike-game__play:hover { transform: translate(-50%, -50%) scale(1.06); background: var(--fact-bg-hover); }
+.bike-game:not([data-state="idle"]) .bike-game__play { display: none; }
+/* Controls, under the game */
+.bike-game__help {
+  margin: .6rem 0 0;
+  text-align: center;
+  font-size: .75rem;
+  color: var(--footer-ink);
+}
+.bike-game__help kbd {
+  display: inline-block;
+  padding: 0 .35rem;
+  font: 500 .7rem var(--font-mono);
+  line-height: 1.5;
+  border: 1px solid var(--border-subtle);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface-soft);
+}
+.bike-game__tap { display: none; }
+@media (hover: none) {
+  .bike-game__keys { display: none; }
+  .bike-game__tap { display: inline; }
+}
+:root[data-theme="light"] .bike-game__help { color: #1A4FB0; }
+/* Music on/off, top-left corner of the game */
+.bike-game__music {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  color: var(--footer-ink);
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color var(--duration) var(--easing), border-color var(--duration) var(--easing);
+}
+.bike-game__music:hover { color: var(--game-rider); border-color: var(--game-rider); }
+.bike-game__music svg { width: .95rem; height: .95rem; }
+.bike-game__music .icon-off,
+.bike-game__music[aria-pressed="false"] .icon-on { display: none; }
+.bike-game__music[aria-pressed="false"] .icon-off { display: block; }
+.bike-game canvas {
   display: block;
-  font-weight: 700;
+  width: 100%;
+  height: 120px;
+  image-rendering: pixelated;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.bike-game canvas:focus-visible {
+  outline: 2px solid var(--game-rider);
+  outline-offset: 4px;
 }
 
 /* =========================== */
@@ -552,13 +831,13 @@ a { color: inherit; }
   margin-top: 1rem;
   text-align: center;
   font-size: .8em;
-  color: var(--accent-orange);
+  color: var(--footer-ink);
 }
 
-/* Footer in the banner title's colour: orange (dark), shirt blue (light) */
-.social-icons a { color: var(--accent-orange); }
+/* Footer: dark = lighter tint of the overview cards' slate blue, light = shirt blue */
+.social-icons a { color: var(--footer-ink); }
 .social-icons a:hover,
-.social-icons a:focus-visible { color: var(--text-strong); }
+.social-icons a:focus-visible { color: var(--footer-ink-hover); }
 :root[data-theme="light"] .social-icons a,
 :root[data-theme="light"] .site-footer__copy { color: #1A4FB0; }
 :root[data-theme="light"] .social-icons a:hover,
@@ -722,6 +1001,12 @@ a { color: inherit; }
     left: 25%; /* clear of the "Creative Media Producer" title */
     justify-content: flex-end;
   }
+  /* Gamepad: right under the envelope */
+  .main-nav .main-nav__play {
+    position: absolute;
+    top: calc(100% + .35rem);
+    right: 0;
+  }
 
   /* Over the photo the menu stays dark in both themes */
   .main-nav a {
@@ -740,7 +1025,8 @@ a { color: inherit; }
     background-color: rgba(14, 16, 32, .8);
     border-color: rgba(255, 138, 0, .5);
   }
-  .main-nav .main-nav__cta { color: #FF8A00; }
+  .main-nav .main-nav__cta,
+  .main-nav .main-nav__play { color: #FF8A00; }
 
   /* Theme switch sits in the top-left corner of the banner */
   .masthead .theme-toggle {
@@ -858,6 +1144,16 @@ a { color: inherit; }
   --bg-overlay: rgba(246, 247, 251, .98);
   --card-bg: rgba(255, 255, 255, .62);
   --fact-bg: rgba(255, 255, 255, .85);
+  --fact-bg-hover: #EAF0FF;
+  --footer-ink: #1A4FB0;
+  --footer-ink-hover: #0B3C8C;
+  --fact-border-hover: rgba(26, 79, 176, .4);
+  --game-rider: #1A4FB0;
+  --game-ink: #263056;
+  --game-ground: #7D88BF;
+  --game-far: rgba(125, 136, 191, .25);
+  --game-mound: #7D88BF;
+  --game-roller: #9B6BE0;
   --text-main: #2B2010;
   --text-soft: #453922;
   --text-muted: #5A4A2C;
@@ -915,10 +1211,11 @@ a { color: inherit; }
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); border-width: 2px; }
 ::-webkit-scrollbar-corner { background: var(--scroll-track); }
+.news__list::-webkit-scrollbar { width: 10px; }   /* News box: same bar as the page, a little slimmer */
 
 /* Firefox (setting this in Chrome would switch off the rules above) */
 @supports not selector(::-webkit-scrollbar) {
-  html { scrollbar-color: var(--scroll-thumb-flat) var(--scroll-track); }
+  html, .news__list { scrollbar-color: var(--scroll-thumb-flat) var(--scroll-track); }
 }
 
 @media (min-width: 901px) {
@@ -941,7 +1238,8 @@ a { color: inherit; }
     background-color: rgba(220, 232, 255, .85);
     border-color: #1A4FB0;
   }
-  :root[data-theme="light"] .topbar__nav .main-nav__cta { color: #1A4FB0; }
+  :root[data-theme="light"] .topbar__nav .main-nav__cta,
+  :root[data-theme="light"] .topbar__nav .main-nav__play { color: #1A4FB0; }
   :root[data-theme="light"] .topbar .theme-toggle:hover,
   :root[data-theme="light"] .topbar .lang-toggle:hover { color: #1A4FB0; border-color: #1A4FB0; }
   :root[data-theme="light"] .masthead::before {
@@ -964,7 +1262,8 @@ a { color: inherit; }
     background-color: rgba(220, 232, 255, .85);
     border-color: #1A4FB0;
   }
-  :root[data-theme="light"] .main-nav .main-nav__cta { color: #1A4FB0; }
+  :root[data-theme="light"] .main-nav .main-nav__cta,
+  :root[data-theme="light"] .main-nav .main-nav__play { color: #1A4FB0; }
   :root[data-theme="light"] .masthead .theme-toggle:hover { color: #1A4FB0; border-color: #1A4FB0; }
 }
 
